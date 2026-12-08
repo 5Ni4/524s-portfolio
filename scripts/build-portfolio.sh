@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 next=$(mktemp -d ./dist.build.XXXXXX)
 trap 'rm -rf "$next"' EXIT HUP INT TERM
 cp index.html styles.css cursor-dots.js design-toggle.js instagram-gallery.js \
-  project-badge-hover.js speakerdeck-carousel.js "$next/"
+  speakerdeck-carousel.js "$next/"
 cp -R assets LICENSES "$next/"
 if [ -e dist ]; then
   backup=$(mktemp -d ./dist.old.XXXXXX)
