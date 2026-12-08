@@ -609,21 +609,15 @@ body { background: var(--paper); color: var(--ink); }
   grid-template-rows: auto auto;
   min-height: 0;
 }
-.line-sticker-card .card-content { grid-row: 1; margin-top: 0; pointer-events: none; }
-.line-sticker-card .sticker-list-overlay {
-  inset: 0;
-  position: absolute;
-  z-index: 1;
-}
+.line-sticker-card .sticker-cover { grid-column: 1 / -1; margin: 0; }
+.sticker-cover a { display: block; }
+.sticker-cover img { display: block; height: auto; width: 100%; }
 .line-sticker-card .sticker-ogps {
   border-bottom: 0;
   grid-column: 1 / -1;
   grid-row: 2;
   margin-left: 0;
-  padding: 24px 0 0;
-  pointer-events: none;
-  position: relative;
-  z-index: 2;
+  padding: 0;
 }
 .sticker-ogps {
   display: grid;
@@ -633,7 +627,6 @@ body { background: var(--paper); color: var(--ink); }
 .sticker-ogp {
   display: flex;
   max-width: 180px;
-  pointer-events: auto;
   position: relative;
   transform-origin: center 80%;
 }
@@ -1557,7 +1550,6 @@ html[data-design="colorful"] .works-section { padding-bottom: 72px; padding-top:
   .works-group[id] { scroll-margin-top: 100px; }
 }
 
-#goods .line-sticker-card .card-content,
 #hobby .hobby-clear-file-card .card-content {
   align-self: start;
   justify-self: start;
@@ -1566,15 +1558,9 @@ html[data-design="colorful"] .works-section { padding-bottom: 72px; padding-top:
   text-align: left;
   width: 100%;
 }
-#goods .line-sticker-card h3,
-#goods .line-sticker-card .card-description,
 #hobby .hobby-clear-file-card h3,
 #hobby .hobby-clear-file-card .card-description {
   text-align: left;
-}
-#goods .line-sticker-card h3 {
-  font-size: clamp(1.4rem, 2vw, 1.7rem);
-  line-height: 1.25;
 }
 #hobby .hobby-clear-file-card h3 {
   font-size: clamp(1.1rem, 2vw, 1.35rem);
