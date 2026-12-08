@@ -1727,7 +1727,7 @@ html[data-design="colorful"] .hero .hero-title-sweep { color: #ffe11a; }
   .site-nav a { font-size: 12px; }
 }
 
-/* Keep the original section-title sizing and color with an aqua button fill. */
+/* Give section titles an aqua fill on hover. */
 html[data-design="simple"] #works-title,
 html[data-design="simple"] #goods-title,
 html[data-design="simple"] #speakerdeck-title,
@@ -1741,7 +1741,6 @@ html[data-design="simple"] #hobby-title {
   box-shadow: none;
   color: var(--navy);
   display: inline-block;
-  font-size: 18px;
   font-weight: 700;
   letter-spacing: 0.03em;
   line-height: 1.2;
@@ -2135,4 +2134,31 @@ html[data-design="colorful"] .zenn-article:hover {
 }
 @media (prefers-reduced-motion: reduce) {
   .zenn-article { transition: none; }
+}
+
+/* Keep reading sizes consistent across the portfolio themes. */
+.site-nav a { font-size: 1.125rem; }
+.hero-note { font-size: clamp(0.9375rem, 2vw, 1.125rem); }
+.hero-social { font-size: clamp(0.875rem, 1.5vw, 1rem); }
+html[data-design] .section-heading > div > h2 {
+  font-size: clamp(1.375rem, 2.4vw, 1.875rem);
+}
+#works .project-card h3 { font-size: clamp(1.0625rem, 1.6vw, 1.3125rem); }
+#works .work-card .card-description {
+  font-size: clamp(0.9375rem, 1.35vw, 1rem);
+  line-height: 1.65;
+}
+#hobby .hobby-clear-file-card h3 { font-size: clamp(1.25rem, 2.3vw, 1.5rem); }
+.shop-all { font-size: 1.0625rem; }
+.speakerdeck-item-title { font-size: clamp(1rem, 1.5vw, 1.125rem); }
+.speakerdeck-item-meta,
+.zenn-article-date,
+.instagram-status { font-size: 0.875rem; }
+.zenn-article-title { font-size: clamp(1.125rem, 1.8vw, 1.25rem); }
+
+@media (max-width: 760px) {
+  .site-nav a { font-size: 0.9375rem; }
+}
+@media (max-width: 420px) {
+  .site-nav a { font-size: 0.875rem; }
 }
