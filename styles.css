@@ -607,11 +607,11 @@ body { background: var(--paper); color: var(--ink); }
 .shop-collage {
   align-items: center;
   display: grid;
-  gap: 34px 12px;
+  gap: 48px 12px;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin: 0 auto;
   max-width: 810px;
-  padding: 16px 0 10px;
+  padding: 24px 0 32px;
 }
 .shop-sticker img {
   display: block;
@@ -667,7 +667,7 @@ body { background: var(--paper); color: var(--ink); }
   color: var(--navy);
 }
 @media (max-width: 760px) {
-  .shop-collage { gap: 24px 4px; }
+  .shop-collage { gap: clamp(23px, 6vw, 45px) 4px; }
 }
 
 /* Keep Japanese headings readable when they wrap. */
