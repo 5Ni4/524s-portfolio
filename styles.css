@@ -607,7 +607,7 @@ body { background: var(--paper); color: var(--ink); }
 .shop-collage {
   align-items: center;
   display: grid;
-  gap: 24px 12px;
+  gap: 34px 12px;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin: 0 auto;
   max-width: 810px;
@@ -621,10 +621,9 @@ body { background: var(--paper); color: var(--ink); }
 .shop-sticker {
   display: block;
   justify-self: center;
-  max-width: calc(100% - 28px);
   rotate: var(--shop-tilt);
-  translate: 0 var(--shop-offset, 0px);
-  width: var(--shop-size);
+  translate: var(--shop-position);
+  width: min(var(--shop-size), var(--shop-width));
 }
 .shop-sticker img {
   filter: url("#shop-sticker-outline") drop-shadow(0 1px 1px rgba(16, 45, 60, 0.14));
@@ -643,14 +642,14 @@ body { background: var(--paper); color: var(--ink); }
   outline: 2px solid var(--navy);
   outline-offset: 5px;
 }
-.shop-sticker:nth-of-type(1) { --shop-size: 150px; --shop-tilt: -10deg; }
-.shop-sticker:nth-of-type(2) { --shop-size: 110px; --shop-tilt: -12deg; --shop-offset: -10px; }
-.shop-sticker:nth-of-type(3) { --shop-size: 125px; --shop-tilt: 10deg; }
-.shop-sticker:nth-of-type(4) { --shop-size: 154px; --shop-tilt: 9deg; --shop-offset: 8px; }
-.shop-sticker:nth-of-type(5) { --shop-size: 141px; --shop-tilt: 11deg; }
-.shop-sticker:nth-of-type(6) { --shop-size: 139px; --shop-tilt: -13deg; }
-.shop-sticker:nth-of-type(7) { --shop-size: 123px; --shop-tilt: -6deg; --shop-offset: -8px; }
-.shop-sticker:nth-of-type(8) { --shop-size: 132px; --shop-tilt: 10deg; }
+.shop-sticker:nth-of-type(1) { --shop-size: 152px; --shop-width: 76%; --shop-tilt: -11deg; --shop-position: -7% 7%; }
+.shop-sticker:nth-of-type(2) { --shop-size: 111px; --shop-width: 61%; --shop-tilt: -12deg; --shop-position: 10% -14%; }
+.shop-sticker:nth-of-type(3) { --shop-size: 138px; --shop-width: 72%; --shop-tilt: 9deg; --shop-position: -12% 13%; }
+.shop-sticker:nth-of-type(4) { --shop-size: 150px; --shop-width: 77%; --shop-tilt: 10deg; --shop-position: 5% -8%; }
+.shop-sticker:nth-of-type(5) { --shop-size: 116px; --shop-width: 64%; --shop-tilt: 11deg; --shop-position: 12% -13%; }
+.shop-sticker:nth-of-type(6) { --shop-size: 149px; --shop-width: 77%; --shop-tilt: -13deg; --shop-position: -8% 14%; }
+.shop-sticker:nth-of-type(7) { --shop-size: 122px; --shop-width: 65%; --shop-tilt: -7deg; --shop-position: 8% -9%; }
+.shop-sticker:nth-of-type(8) { --shop-size: 143px; --shop-width: 73%; --shop-tilt: 11deg; --shop-position: -7% 7%; }
 
 .shop-all {
   background: var(--navy);
@@ -668,8 +667,7 @@ body { background: var(--paper); color: var(--ink); }
   color: var(--navy);
 }
 @media (max-width: 760px) {
-  .shop-collage { gap: 14px 4px; }
-  .shop-sticker { max-width: calc(100% - 10px); }
+  .shop-collage { gap: 24px 4px; }
 }
 
 /* Keep Japanese headings readable when they wrap. */
