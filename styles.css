@@ -604,48 +604,65 @@ body { background: var(--paper); color: var(--ink); }
 .card-kicker { color: var(--navy-soft); margin-bottom: 8px; }
 .work-card h3 { font-size: 2.25rem; }
 .card-description { color: var(--navy-soft); margin-top: 15px; max-width: 500px; }
-.line-sticker-card {
-  height: auto;
-  grid-template-rows: auto auto;
-  min-height: 0;
-}
-.line-sticker-card .sticker-cover { grid-column: 1 / -1; margin: 0; }
-.sticker-cover a { display: block; }
-.sticker-cover img { display: block; height: auto; width: 100%; }
-.line-sticker-card .sticker-ogps {
-  border-bottom: 0;
-  grid-column: 1 / -1;
-  grid-row: 2;
-  margin-left: 0;
-  padding: 0;
-}
-.sticker-ogps {
+/* Arrange the product art around the Sticker Book cover. */
+.shop-collage {
+  align-items: center;
   display: grid;
-  gap: 16px;
-  grid-template-columns: repeat(3, minmax(0, 180px));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto 1fr 1fr auto;
+  row-gap: clamp(12px, 1.1vw, 19px);
 }
-.sticker-ogp {
-  display: flex;
-  max-width: 180px;
-  position: relative;
-  transform-origin: center 80%;
+.shop-cover {
+  grid-area: 2 / 3 / 4 / 11;
+  margin: 0;
 }
-.sticker-ogp img { aspect-ratio: 1; display: block; object-fit: cover; width: 100%; }
+.shop-cover a { display: block; }
+.shop-cover img,
+.shop-sticker img {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+.shop-sticker {
+  display: block;
+  grid-area: var(--shop-position);
+  justify-self: center;
+  max-width: calc(100% - 28px);
+  rotate: var(--shop-tilt);
+  width: var(--shop-size);
+}
+.shop-sticker img {
+  filter: url("#shop-sticker-outline") drop-shadow(0 2px 2px rgba(16, 45, 60, 0.22));
+}
+.shop-sticker-filter { position: absolute; }
+.shop-cover a:focus-visible,
+.shop-sticker:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 5px;
+}
+.shop-sticker:nth-of-type(1) { --shop-position: 2 / 1 / 3 / 3; --shop-size: 150px; --shop-tilt: -10deg; }
+.shop-sticker:nth-of-type(2) { --shop-position: 1 / 3 / 2 / 5; --shop-size: 110px; --shop-tilt: -12deg; }
+.shop-sticker:nth-of-type(3) { --shop-position: 1 / 9 / 2 / 11; --shop-size: 125px; --shop-tilt: 10deg; }
+.shop-sticker:nth-of-type(4) { --shop-position: 3 / 11 / 4 / 13; --shop-size: 154px; --shop-tilt: 9deg; }
+.shop-sticker:nth-of-type(5) { --shop-position: 2 / 11 / 3 / 13; --shop-size: 141px; --shop-tilt: 11deg; }
+.shop-sticker:nth-of-type(6) { --shop-position: 3 / 1 / 4 / 3; --shop-size: 139px; --shop-tilt: -13deg; }
+.shop-sticker:nth-of-type(7) { --shop-position: 4 / 4 / 5 / 6; --shop-size: 123px; --shop-tilt: -6deg; }
+.shop-sticker:nth-of-type(8) { --shop-position: 4 / 8 / 5 / 10; --shop-size: 132px; --shop-tilt: 10deg; }
 
-@keyframes sticker-ogp-wobble {
-  0%, 100% { transform: rotate(0deg) translateY(0); }
-  25% { transform: rotate(3deg) translateY(-2px); }
-  50% { transform: rotate(0deg) translateY(-1px); }
-  75% { transform: rotate(-3deg) translateY(-2px); }
+@media (max-width: 760px) {
+  .shop-collage {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: auto auto auto;
+    row-gap: clamp(10px, 2vw, 16px);
+  }
+  .shop-cover { grid-area: 2 / 1 / 3 / -1; }
+  .shop-sticker {
+    grid-area: 1 / auto;
+    max-width: calc(100% - 14px);
+  }
+  .shop-sticker:nth-of-type(n+5) { grid-row: 3; }
 }
-@media (hover: hover) and (pointer: fine) {
-  .sticker-ogp:hover { animation: sticker-ogp-wobble 700ms ease-in-out infinite; }
-}
-.sticker-ogp:focus-visible { animation: sticker-ogp-wobble 700ms ease-in-out 2; }
-@media (prefers-reduced-motion: reduce) {
-  .sticker-ogp:hover,
-  .sticker-ogp:focus-visible { animation: none; }
-}
+
 /* Keep Japanese headings readable when they wrap. */
 .section-heading h2,
 .work-card h3,
@@ -698,12 +715,6 @@ body { background: var(--paper); color: var(--ink); }
   }
   .work-card h3 { font-size: 1.75rem; }
   .card-description { font-size: 13px; }
-  .sticker-ogps {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    max-width: 376px;
-    padding-top: 20px;
-  }
-  .sticker-ogp { max-width: 180px; }
   .about-section { display: grid; gap: 22px; grid-template-columns: 1fr; padding-bottom: 75px; padding-top: 76px; }
   .about-copy h2,
   .about-copy h2 span { font-size: 3rem; }
@@ -1489,31 +1500,14 @@ html[data-design="colorful"] .works-section { padding-bottom: 72px; padding-top:
   font-size: clamp(1.1rem, 2vw, 1.35rem);
   line-height: 1.25;
 }
-html[data-design="colorful"] #goods .line-sticker-card {
-  --card-bg: #f3eedb;
-  --card-foreground: var(--navy);
-}
 html[data-design="colorful"] #hobby .hobby-clear-file-card {
   --card-bg: #edf2ef;
   --card-foreground: var(--navy);
 }
 
 @media (min-width: 761px) {
-  #goods .line-sticker-card .sticker-ogps {
-    gap: 16px;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    justify-content: center;
-    margin-inline: auto;
-    max-width: 744px;
-    width: 100%;
-  }
-  #goods .line-sticker-card .sticker-ogp { max-width: none; }
   #hobby .clear-file-gallery { gap: 12px; max-width: 100%; }
   #hobby .clear-file-flip-item { max-width: none; }
-}
-
-@media (min-width: 761px) and (max-width: 1000px) {
-  #goods .works-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Small, short-lived color flecks follow the mouse in the colorful theme. */
