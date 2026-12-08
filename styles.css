@@ -1128,15 +1128,10 @@ html[data-design="colorful"] .works-section { padding-bottom: 72px; padding-top:
 }
 #works .project-card:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
 #works .project-app-icon {
-  border-radius: clamp(13px, 1.3vw, 19px);
   display: block;
   height: auto;
   max-width: 100%;
   width: clamp(114px, 10.5vw, 152px);
-}
-html[data-design="colorful"] #works .project-app-icon {
-  outline: 1px solid rgba(16, 45, 60, 0.2);
-  outline-offset: -1px;
 }
 #works .project-card .card-content {
   align-items: center;
