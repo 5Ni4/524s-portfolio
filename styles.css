@@ -1259,21 +1259,19 @@ html[data-design="colorful"] .works-section { padding-bottom: 72px; padding-top:
 }
 
 
-#hobby .hobby-bonsai-card {
-  align-items: center;
-  display: flex;
-  flex-direction: row;
-  gap: clamp(12px, 3vw, 24px);
-  justify-content: space-between;
-  padding: clamp(12px, 4vw, 22px);
-  text-decoration: none;
+.bonsai-link {
+  bottom: max(12px, env(safe-area-inset-bottom));
+  position: fixed;
+  right: max(12px, env(safe-area-inset-right));
+  width: clamp(68px, 9vw, 112px);
+  z-index: 10;
 }
-#hobby .hobby-bonsai-card .card-content { margin: 0; }
-#hobby .hobby-bonsai-card img {
-  flex: none;
+.bonsai-link:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.bonsai-link img {
+  display: block;
   height: auto;
   image-rendering: pixelated;
-  width: clamp(64px, 15vw, 112px);
+  width: 100%;
 }
 #hobby .instagram-hobby-card {
   align-items: stretch;
