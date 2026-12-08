@@ -1182,6 +1182,7 @@ html[data-design="colorful"] .works-section { padding-bottom: 72px; padding-top:
 #works .artwork-pitakabe { background: #dcebbd; }
 #works .artwork-game { background: #39bad7; }
 #works .artwork-focus { background: #263845; }
+#works .artwork-mizuiro { background: #3fbad4; }
 #works .project-app-icon {
   height: clamp(72px, 7vw, 92px);
   max-height: 76%;
@@ -1193,6 +1194,7 @@ html[data-design="colorful"] .works-section { padding-bottom: 72px; padding-top:
   width: clamp(72px, 7vw, 92px);
   z-index: 4;
 }
+#works .artwork-mizuiro .project-app-icon { border-radius: 10px; }
 #works .project-card:hover .project-preview {
   box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.24), 0 11px 22px rgba(16, 45, 60, 0.2);
   --badge-rise: -5px;
@@ -1231,13 +1233,10 @@ html[data-design="colorful"] .works-section { padding-bottom: 72px; padding-top:
 }
 @media (max-width: 1000px) {
   #works .projects-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  #works .project-card:nth-child(4) { grid-column: 2; }
-  #works .project-card:nth-child(5) { grid-column: 3; }
+  #works .project-card:last-child { grid-column: 2; }
 }
 @media (max-width: 600px) {
   #works .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #works .project-card:nth-child(4),
-  #works .project-card:nth-child(5) { grid-column: auto; }
   #works .project-card:last-child { grid-column: 1 / -1; justify-self: center; max-width: 180px; }
   #works .badge-stage { width: clamp(112px, 31vw, 132px); }
   #works .project-preview { width: 88%; }
@@ -1260,6 +1259,22 @@ html[data-design="colorful"] .works-section { padding-bottom: 72px; padding-top:
 }
 
 
+#hobby .hobby-bonsai-card {
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  gap: clamp(12px, 3vw, 24px);
+  justify-content: space-between;
+  padding: clamp(12px, 4vw, 22px);
+  text-decoration: none;
+}
+#hobby .hobby-bonsai-card .card-content { margin: 0; }
+#hobby .hobby-bonsai-card img {
+  flex: none;
+  height: auto;
+  image-rendering: pixelated;
+  width: clamp(64px, 15vw, 112px);
+}
 #hobby .instagram-hobby-card {
   align-items: stretch;
   display: grid;
