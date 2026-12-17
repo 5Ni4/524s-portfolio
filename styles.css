@@ -2415,3 +2415,65 @@ html[data-design] .section-heading > div > h2 {
   }
   .hero-speech-bubble { aspect-ratio: 3 / 2; }
 }
+
+/* On wider screens the artwork shares a horizontal centre line with the intro. */
+@media (min-width: 768px) {
+  .hero,
+  html[data-design="colorful"] .hero {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(16px, 3vw, 46px);
+    min-height: 0;
+    padding-block: clamp(42px, 6.2vw, 76px) clamp(42px, 6.2vw, 76px);
+  }
+  .hero-copy,
+  html[data-design="colorful"] .hero-copy { min-width: 0; }
+  .hero-art,
+  html[data-design="colorful"] .hero-art {
+    display: grid;
+    grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+    gap: 0;
+    align-items: center;
+    align-self: center;
+    justify-self: end;
+    position: relative;
+    inset: auto;
+    width: min(100%, 410px);
+    min-height: 0;
+    max-width: none;
+    margin: 0;
+  }
+  .hero-art .art-card,
+  html[data-design="colorful"] .hero-art .art-card {
+    grid-column: 2;
+    grid-row: 1;
+    position: relative;
+    inset: auto;
+    left: -9px;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    aspect-ratio: 1;
+    transform: none;
+  }
+  .hero-art .art-card img,
+  html[data-design="colorful"] .hero-art .art-card img {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .hero-speech-bubble,
+  html[data-design="colorful"] .hero-speech-bubble {
+    grid-column: 1;
+    grid-row: 1;
+    position: relative;
+    inset: auto;
+    margin-inline-start: clamp(8px, 1.6vw, 16px);
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 3 / 2;
+  }
+}
