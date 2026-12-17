@@ -2478,19 +2478,19 @@ html[data-design] .section-heading > div > h2 {
   }
 }
 
-/* The six profile links stay in two rows, rather than leaving a lone final link. */
+/* Each line has its own spacing so shorter links don't inherit column widths. */
 .hero .hero-actions {
-  display: grid;
-  grid-template-columns: repeat(3, max-content);
-  justify-content: start;
-  align-items: start;
-  column-gap: clamp(8px, 1.6vw, 24px);
-  row-gap: 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
 }
-.hero .hero-actions > a {
-  justify-self: start;
-  white-space: nowrap;
+.hero .hero-link-row {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(8px, 1.6vw, 24px);
 }
+.hero .hero-link-row > a { white-space: nowrap; }
 @media (max-width: 440px) {
-  .hero .hero-actions > a { font-size: clamp(0.72rem, 3.3vw, 0.875rem); }
+  .hero .hero-link-row > a { font-size: clamp(0.72rem, 3.3vw, 0.875rem); }
 }
