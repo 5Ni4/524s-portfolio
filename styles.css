@@ -2162,3 +2162,54 @@ html[data-design] .section-heading > div > h2 {
 @media (max-width: 420px) {
   .site-nav a { font-size: 0.875rem; }
 }
+
+/* Keep the introduction above the artwork in narrow and mid-sized windows. */
+@media (max-width: 1440px) {
+  .hero,
+  html[data-design="colorful"] .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(12px, 2.6vw, 30px);
+    min-height: 0;
+    padding-block: clamp(44px, 7vw, 72px) clamp(44px, 6vw, 68px);
+  }
+  .hero-copy,
+  html[data-design="colorful"] .hero-copy { padding-right: 0; }
+  .hero-actions { width: 100%; }
+  .hero-art,
+  html[data-design="colorful"] .hero-art {
+    position: relative;
+    inset: auto;
+    width: min(100%, 380px);
+    max-width: 100%;
+    min-height: 0;
+    margin: 0 auto;
+    aspect-ratio: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
+    align-items: center;
+    gap: 8px;
+    justify-self: center;
+  }
+  .hero-art .art-card,
+  html[data-design="colorful"] .hero-art .art-card {
+    grid-column: 2;
+    grid-row: 1;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    transform: none;
+  }
+  .hero-speech-bubble,
+  html[data-design="colorful"] .hero-speech-bubble {
+    grid-column: 1;
+    grid-row: 1;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-width: 100%;
+  }
+}

@@ -1,6 +1,6 @@
 # R-524 / portfolio
 
-R-524 / X: [@R5ni4](https://x.com/R5ni4)
+R-524 / X: [@524_party](https://x.com/524_party)
 
 ## Published
 
