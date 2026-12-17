@@ -79,7 +79,7 @@
   previousPostButton?.addEventListener("click", () => scrollToAdjacentPost(-1));
   nextPostButton?.addEventListener("click", () => scrollToAdjacentPost(1));
 
-  let instagramEmbedScriptPromise;
+  let previousSelection = [];
 
   function pickThreeAtRandom(items) {
     const shuffled = [...items];
@@ -88,21 +88,6 @@
       [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
     }
     return shuffled.slice(0, 3);
-  }
-
-  function createInstagramPost(shortcode) {
-    const postUrl = `https://www.instagram.com/p/${shortcode}/`;
-    const embed = document.createElement("blockquote");
-    embed.className = "instagram-media";
-    embed.dataset.instgrmPermalink = postUrl;
-    embed.dataset.instgrmVersion = "14";
-    const link = document.createElement("a");
-    link.href = postUrl;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = "Instagramで投稿を見る";
-    embed.append(link);
-    return embed;
   }
 
   function createPolaroidCaption(shortcode, tagName) {
@@ -120,99 +105,43 @@
     return caption;
   }
 
-  function createPolaroidFrame(shortcode) {
-    const frame = document.createElement("figure");
-    frame.className = "instagram-polaroid";
-    const viewport = document.createElement("div");
+  function createPhotoCard(shortcode) {
+    const link = document.createElement("a");
+    link.className = "instagram-polaroid instagram-photo-card";
+    link.href = `https://www.instagram.com/p/${shortcode}/`;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    const publishedOn = instagramPostDates[shortcode];
+    link.setAttribute("aria-label", publishedOn
+      ? `${publishedOn} の写真をInstagramで見る`
+      : "Instagramで写真を見る");
+    const viewport = document.createElement("span");
     viewport.className = "instagram-photo";
-    const caption = createPolaroidCaption(shortcode, "figcaption");
-    frame.append(viewport, caption);
-    return { frame, viewport };
+    const image = document.createElement("img");
+    image.src = `assets/camera-previews/${shortcode}.webp`;
+    image.alt = "R-524の写真";
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.addEventListener("error", () => {
+      const fallback = document.createElement("span");
+      fallback.className = "instagram-fallback-image";
+      fallback.textContent = "Instagramで写真を見る ↗";
+      image.replaceWith(fallback);
+    }, { once: true });
+    viewport.append(image);
+    link.append(viewport, createPolaroidCaption(shortcode, "span"));
+    return link;
   }
 
-  function waitForInstagramEmbeds(expectedCount, timeoutMs = 12000) {
-    return new Promise((resolve, reject) => {
-      const observer = new MutationObserver(() => {
-        const frames = [...instagramPosts.querySelectorAll("iframe")];
-        if (frames.length >= expectedCount) {
-          clearTimeout(timeout);
-          observer.disconnect();
-          resolve(frames);
-        }
-      });
-      const timeout = setTimeout(() => {
-        observer.disconnect();
-        reject(new Error("Instagram埋め込みの表示に時間がかかっています。"));
-      }, timeoutMs);
-      observer.observe(instagramPosts, { childList: true, subtree: true });
-
-      const frames = [...instagramPosts.querySelectorAll("iframe")];
-      if (frames.length >= expectedCount) {
-        clearTimeout(timeout);
-        observer.disconnect();
-        resolve(frames);
-      }
-    });
-  }
-
-  function loadInstagramEmbedScript() {
-    if (window.instgrm?.Embeds?.process) return Promise.resolve();
-    if (!instagramEmbedScriptPromise) {
-      instagramEmbedScriptPromise = new Promise((resolve, reject) => {
-        const script = document.createElement("script");
-        script.async = true;
-        script.dataset.instagramEmbed = "";
-        script.src = "https://www.instagram.com/embed.js";
-        script.onload = resolve;
-        script.onerror = () => reject(new Error("Instagram埋め込みスクリプトを読み込めませんでした。"));
-        document.body.append(script);
-      }).catch((error) => {
-        instagramEmbedScriptPromise = undefined;
-        throw error;
-      });
-    }
-    return instagramEmbedScriptPromise;
-  }
-
-  async function showRandomInstagramPosts() {
-    const selectedPosts = pickThreeAtRandom(instagramShortcodes);
-    refreshInstagramButton.disabled = true;
-    instagramPosts.setAttribute("aria-busy", "true");
-    instagramStatus.textContent = "投稿を読み込んでいます。";
-
-    try {
-      const polaroids = selectedPosts.map((shortcode) => {
-        const polaroid = createPolaroidFrame(shortcode);
-        polaroid.viewport.append(createInstagramPost(shortcode));
-        return polaroid.frame;
-      });
-      instagramPosts.replaceChildren(...polaroids);
-      await loadInstagramEmbedScript();
-      window.instgrm.Embeds.process();
-      await waitForInstagramEmbeds(polaroids.length);
-      instagramStatus.textContent = "";
-      requestAnimationFrame(updateScrollControls);
-    } catch (error) {
-      const fallbackLinks = selectedPosts.map((shortcode) => {
-        const link = document.createElement("a");
-        link.className = "instagram-polaroid instagram-fallback";
-        link.href = `https://www.instagram.com/p/${shortcode}/`;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        const preview = document.createElement("span");
-        preview.className = "instagram-fallback-image";
-        preview.textContent = "Instagramで投稿を見る ↗";
-        const caption = createPolaroidCaption(shortcode, "span");
-        link.append(preview, caption);
-        return link;
-      });
-      instagramPosts.replaceChildren(...fallbackLinks);
-      instagramStatus.textContent = "Instagramを埋め込めませんでした。投稿リンクからご覧ください。";
-      requestAnimationFrame(updateScrollControls);
-    } finally {
-      instagramPosts.setAttribute("aria-busy", "false");
-      refreshInstagramButton.disabled = false;
-    }
+  function showRandomInstagramPosts(event) {
+    const fresh = instagramShortcodes.filter((code) => !previousSelection.includes(code));
+    const selected = pickThreeAtRandom(fresh.length >= 3 ? fresh : instagramShortcodes);
+    previousSelection = selected;
+    instagramPosts.replaceChildren(...selected.map(createPhotoCard));
+    instagramPosts.scrollLeft = 0;
+    instagramPosts.setAttribute("aria-busy", "false");
+    instagramStatus.textContent = event ? "別の写真を3枚表示しました。" : "";
+    requestAnimationFrame(updateScrollControls);
   }
 
   refreshInstagramButton.addEventListener("click", showRandomInstagramPosts);

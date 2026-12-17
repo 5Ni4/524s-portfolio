@@ -2213,3 +2213,14 @@ html[data-design] .section-heading > div > h2 {
     max-width: 100%;
   }
 }
+
+
+.instagram-photo-card { color: inherit; text-decoration: none; }
+.instagram-photo-card:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+.instagram-photo-card .instagram-photo { display: block; }
+.instagram-photo-card .instagram-photo > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
