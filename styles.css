@@ -2314,3 +2314,62 @@ html[data-design] .section-heading > div > h2 {
   .book-scatter { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .book-cover span { font-size: 0.71rem; }
 }
+
+.book-cover .book-label {
+  display: grid;
+  gap: 3px;
+}
+.book-label small { color: #254e73; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.04em; }
+.book-label b { font-weight: 650; }
+.book-cover--zenn { border-left-color: #4191cb; }
+.book-cover .book-journal {
+  align-content: center;
+  justify-items: center;
+  aspect-ratio: 16 / 9;
+  display: grid;
+  gap: 3px;
+  color: #17446a;
+  background: #e7f2fa;
+  padding: 5px;
+}
+.book-journal span { padding: 0; font-size: clamp(1.35rem, 3vw, 2.55rem); }
+.book-journal time { font-size: 0.63rem; letter-spacing: 0.06em; }
+#zenn { scroll-margin-top: 6rem; }
+
+#hobby .instagram-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: clamp(9px, 2.6vw, 26px);
+  max-width: min(100%, 570px);
+  padding: 13px clamp(10px, 2.2vw, 24px) 19px;
+  overflow: visible;
+  scroll-snap-type: none;
+}
+#hobby .instagram-photo-card {
+  position: relative;
+  background: #fffdf8;
+  max-width: 155px;
+  justify-self: center;
+  margin-block-start: var(--photo-offset);
+  padding: clamp(3px, 0.7vw, 7px) clamp(3px, 0.7vw, 7px) 4px;
+  box-shadow: 2px 4px 0 #17345621;
+  transition: box-shadow 150ms ease, background-color 150ms ease;
+}
+#hobby .instagram-photo-card::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -5px;
+  left: 34%;
+  width: 32%;
+  height: 11px;
+  background: #efdfbdbf;
+  transform: rotate(-6deg);
+  pointer-events: none;
+}
+#hobby .instagram-photo-card:nth-child(1) { --polaroid-tilt: -7deg; --photo-offset: 10px; }
+#hobby .instagram-photo-card:nth-child(2) { --polaroid-tilt: 5deg; --photo-offset: 2px; }
+#hobby .instagram-photo-card:nth-child(3) { --polaroid-tilt: -4deg; --photo-offset: 16px; }
+#hobby .instagram-photo-card:hover { transform: rotate(var(--polaroid-tilt)); box-shadow: 2px 4px 0 #254e735a; background: #f5faff; }
+#hobby .instagram-photo-card .instagram-photo { aspect-ratio: 4 / 3; }
+#hobby .instagram-polaroid-caption { font-size: clamp(0.54rem, 1.3vw, 0.68rem); min-height: 0; line-height: 1.1; padding: 5px 1px 1px; letter-spacing: 0.01em; }
