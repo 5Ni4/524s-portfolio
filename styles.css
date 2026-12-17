@@ -2373,3 +2373,45 @@ html[data-design] .section-heading > div > h2 {
 #hobby .instagram-photo-card:hover { transform: rotate(var(--polaroid-tilt)); box-shadow: 2px 4px 0 #254e735a; background: #f5faff; }
 #hobby .instagram-photo-card .instagram-photo { aspect-ratio: 4 / 3; }
 #hobby .instagram-polaroid-caption { font-size: clamp(0.54rem, 1.3vw, 0.68rem); min-height: 0; line-height: 1.1; padding: 5px 1px 1px; letter-spacing: 0.01em; }
+
+/* Keep the stacked hero compact so both artwork and the next section stay in view. */
+@media (max-width: 1440px) {
+  .hero,
+  html[data-design="colorful"] .hero {
+    gap: clamp(8px, 1.6vw, 18px);
+    padding-block: clamp(30px, 4.5vw, 56px) clamp(26px, 3.5vw, 46px);
+  }
+  .hero h1 {
+    letter-spacing: -0.055em;
+    line-height: 0.96;
+  }
+  .hero-note {
+    margin-block-start: clamp(18px, 3vw, 29px);
+    margin-block-end: clamp(14px, 2.6vw, 24px);
+  }
+  .hero-art,
+  html[data-design="colorful"] .hero-art {
+    width: min(100%, clamp(228px, 55vw, 322px));
+    grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+    gap: 0;
+  }
+  .hero-speech-bubble,
+  html[data-design="colorful"] .hero-speech-bubble {
+    margin-inline-start: clamp(7px, 2vw, 18px);
+  }
+}
+@media (max-width: 1440px) {
+  .hero-art .art-card,
+  html[data-design="colorful"] .hero-art .art-card { left: -11px; }
+}
+@media (max-width: 1440px) {
+  .hero-art .art-card img,
+  html[data-design="colorful"] .hero-art .art-card img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .hero-speech-bubble { aspect-ratio: 3 / 2; }
+}
