@@ -2224,3 +2224,93 @@ html[data-design] .section-heading > div > h2 {
   height: 100%;
   object-fit: cover;
 }
+
+/* Text-led entries aligned with the existing portfolio flow. */
+.compact-portfolio-list {
+  min-width: 0;
+  scroll-margin-top: 6rem;
+}
+.compact-portfolio-list > h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.2rem;
+  letter-spacing: 0.04em;
+}
+.compact-hobby-list {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+.compact-hobby-item {
+  min-width: 0;
+  border-top: 1px solid currentColor;
+  padding: 0.75rem 0 0;
+}
+.compact-hobby-item .card-content {
+  padding: 0 0 0.6rem;
+}
+.compact-hobby-item h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.compact-hobby-link {
+  display: inline-block;
+  margin-top: 0.45rem;
+}
+
+.portfolio-books { min-width: 0; scroll-margin-top: 6rem; }
+.book-scatter {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 154px), 1fr));
+  align-items: start;
+  gap: clamp(12px, 3.1vw, 34px);
+  padding: 16px clamp(12px, 3vw, 30px) 22px;
+  margin: 0;
+  list-style: none;
+}
+.book-scatter li:nth-child(5n+1) { --book-tilt: -6deg; --book-offset: 11px; }
+.book-scatter li:nth-child(5n+2) { --book-tilt: 4deg; --book-offset: 2px; }
+.book-scatter li:nth-child(5n+3) { --book-tilt: -3deg; --book-offset: 17px; }
+.book-scatter li:nth-child(5n+4) { --book-tilt: 5deg; --book-offset: 5px; }
+.book-scatter li:nth-child(5n+5) { --book-tilt: -4deg; --book-offset: 13px; }
+.book-cover {
+  display: grid;
+  min-width: 0;
+  color: var(--navy);
+  background: #fff;
+  border: 1px solid #17345638;
+  border-left: 4px solid #254e73;
+  border-bottom: 4px solid #d1dce3;
+  border-radius: 3px 7px 7px 3px;
+  box-shadow: 3px 5px 0 #17345617;
+  transform: rotate(var(--book-tilt));
+  margin-block-start: var(--book-offset);
+  text-decoration: none;
+  overflow: hidden;
+}
+.book-cover img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #f1f5f7; }
+.book-cover span { font-size: 0.78rem; font-weight: 650; line-height: 1.4; padding: 7px 8px; }
+.book-cover:hover { background: #e9f4fd; }
+.book-cover:focus-visible { outline: 3px solid #254e73; outline-offset: 3px; }
+#hobby .compact-hobby-item { padding: 0.75rem 0 0; }
+#hobby .clear-file-gallery {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  align-items: start;
+  gap: clamp(7px, 3.5vw, 42px);
+  padding: clamp(8px, 2vw, 18px) clamp(11px, 3.4vw, 34px) clamp(15px, 4vw, 36px);
+  max-width: min(100%, 740px);
+  overflow: visible;
+  scroll-snap-type: none;
+}
+#hobby .clear-file-flip-item { width: 86%; max-width: 205px; transform: rotate(var(--file-tilt)); margin-block-start: var(--file-offset); }
+#hobby .clear-file-flip-item:nth-child(1) { --file-tilt: -9deg; --file-offset: 20px; justify-self: start; }
+#hobby .clear-file-flip-item:nth-child(2) { --file-tilt: 6deg; --file-offset: 2px; justify-self: center; }
+#hobby .clear-file-flip-item:nth-child(3) { --file-tilt: -5deg; --file-offset: 25px; justify-self: end; }
+#hobby .clear-file-flip-face { border-radius: 5px; box-shadow: 2px 4px 0 #17345622; }
+#hobby .clear-file-flip:not(.is-flipped):hover .clear-file-flip-inner { transform: none; }
+#hobby .clear-file-flip.is-flipped:hover .clear-file-flip-inner { transform: rotateY(180deg); }
+#hobby .clear-file-flip:hover .clear-file-flip-face { box-shadow: 2px 4px 0 #254e7366; }
+@media (max-width: 440px) {
+  .book-scatter { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .book-cover span { font-size: 0.71rem; }
+}
