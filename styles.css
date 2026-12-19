@@ -1229,12 +1229,6 @@ html[data-design="colorful"] .works-section { padding-bottom: 72px; padding-top:
   padding: 22px;
 }
 #hobby .hobby-clear-file-card .card-content { margin: 0; max-width: none; }
-#hobby .instagram-card-copy .card-description {
-  margin: 5px 0 0;
-  font-size: clamp(0.78rem, 2vw, 0.9rem);
-  line-height: 1.45;
-}
-.instagram-card-copy { min-width: 0; }
 .instagram-card-actions {
   align-items: center;
   display: flex;
