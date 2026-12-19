@@ -1218,7 +1218,7 @@ html[data-design="colorful"] .works-section { padding-bottom: 72px; padding-top:
   padding: 22px;
 }
 #hobby .instagram-hobby-card .card-content { margin: 0; max-width: none; }
-#hobby .hobby-clear-file-card {
+#goods .hobby-clear-file-card {
   align-items: stretch;
   display: grid;
   gap: 16px;
@@ -1228,7 +1228,7 @@ html[data-design="colorful"] .works-section { padding-bottom: 72px; padding-top:
   overflow: visible;
   padding: 22px;
 }
-#hobby .hobby-clear-file-card .card-content { margin: 0; max-width: none; }
+#goods .hobby-clear-file-card .card-content { margin: 0; max-width: none; }
 .instagram-card-actions {
   align-items: center;
   display: flex;
@@ -1491,7 +1491,7 @@ html[data-design="colorful"] .works-section { padding-bottom: 72px; padding-top:
   .works-group[id] { scroll-margin-top: 100px; }
 }
 
-#hobby .hobby-clear-file-card .card-content {
+#goods .hobby-clear-file-card .card-content {
   align-self: start;
   justify-self: start;
   margin: 0;
@@ -1499,22 +1499,22 @@ html[data-design="colorful"] .works-section { padding-bottom: 72px; padding-top:
   text-align: left;
   width: 100%;
 }
-#hobby .hobby-clear-file-card h3,
-#hobby .hobby-clear-file-card .card-description {
+#goods .hobby-clear-file-card h3,
+#goods .hobby-clear-file-card .card-description {
   text-align: left;
 }
-#hobby .hobby-clear-file-card h3 {
+#goods .hobby-clear-file-card h3 {
   font-size: clamp(1.1rem, 2vw, 1.35rem);
   line-height: 1.25;
 }
-html[data-design="colorful"] #hobby .hobby-clear-file-card {
+html[data-design="colorful"] #goods .hobby-clear-file-card {
   --card-bg: #edf2ef;
   --card-foreground: var(--navy);
 }
 
 @media (min-width: 761px) {
-  #hobby .clear-file-gallery { gap: 12px; max-width: 100%; }
-  #hobby .clear-file-flip-item { max-width: none; }
+  #goods .clear-file-gallery { gap: 12px; max-width: 100%; }
+  #goods .clear-file-flip-item { max-width: none; }
 }
 
 /* Small, short-lived color flecks follow the mouse in the colorful theme. */
@@ -1675,7 +1675,7 @@ html[data-design="colorful"] .hero .hero-title-sweep { color: #ffe11a; }
 @supports (background-clip: text) or (-webkit-background-clip: text) {
   #works-title,
   #goods-title,
-  #hobby-title {
+  #hobby-camera-title {
     --section-heading-progress: 0%;
     --section-heading-accent: #08758d;
     background:
@@ -1693,14 +1693,14 @@ html[data-design="colorful"] .hero .hero-title-sweep { color: #ffe11a; }
 
   html[data-design="colorful"] #works-title,
   html[data-design="colorful"] #goods-title,
-  html[data-design="colorful"] #hobby-title {
+  html[data-design="colorful"] #hobby-camera-title {
     border-bottom-color: transparent;
   }
 
   @media (hover: hover) and (pointer: fine) {
     #works-title:hover,
     #goods-title:hover,
-    #hobby-title:hover {
+    #hobby-camera-title:hover {
       --section-heading-progress: 100%;
     }
   }
@@ -1708,7 +1708,7 @@ html[data-design="colorful"] .hero .hero-title-sweep { color: #ffe11a; }
   @media (prefers-reduced-motion: reduce) {
     #works-title,
     #goods-title,
-    #hobby-title { transition: none; }
+    #hobby-camera-title { transition: none; }
   }
 }
 
@@ -1732,7 +1732,7 @@ html[data-design="simple"] #works-title,
 html[data-design="simple"] #goods-title,
 html[data-design="simple"] #speakerdeck-title,
 html[data-design="simple"] #zenn-title,
-html[data-design="simple"] #hobby-title {
+html[data-design="simple"] #hobby-camera-title {
   background: linear-gradient(90deg, #08758d 50%, #fff 50%) 100% 0 / 200% 100% no-repeat;
   background-clip: border-box;
   -webkit-background-clip: border-box;
@@ -1754,7 +1754,7 @@ html[data-design="simple"] #hobby-title {
   html[data-design="simple"] #goods-title:hover,
   html[data-design="simple"] #speakerdeck-title:hover,
   html[data-design="simple"] #zenn-title:hover,
-  html[data-design="simple"] #hobby-title:hover {
+  html[data-design="simple"] #hobby-camera-title:hover {
     background-position: 0 0;
     color: #fff;
     border-color: #08758d;
@@ -1766,7 +1766,7 @@ html[data-design="simple"] #works-title,
 html[data-design="simple"] #goods-title,
 html[data-design="simple"] #speakerdeck-title,
 html[data-design="simple"] #zenn-title,
-html[data-design="simple"] #hobby-title {
+html[data-design="simple"] #hobby-camera-title {
   transition: none;
 }
 }
@@ -1777,7 +1777,7 @@ html[data-design="colorful"] #works-title,
 html[data-design="colorful"] #goods-title,
 html[data-design="colorful"] #speakerdeck-title,
 html[data-design="colorful"] #zenn-title,
-html[data-design="colorful"] #hobby-title {
+html[data-design="colorful"] #hobby-camera-title {
   background: var(--cyan);
   background-clip: border-box;
   -webkit-background-clip: border-box;
@@ -1792,7 +1792,7 @@ html[data-design="colorful"] #works-title::after,
 html[data-design="colorful"] #goods-title::after,
 html[data-design="colorful"] #speakerdeck-title::after,
 html[data-design="colorful"] #zenn-title::after,
-html[data-design="colorful"] #hobby-title::after {
+html[data-design="colorful"] #hobby-camera-title::after {
   background: var(--yellow);
   bottom: 6px;
   content: "";
@@ -1808,7 +1808,7 @@ html[data-design="colorful"] #hobby-title::after {
   html[data-design="colorful"] #goods-title:hover::after,
   html[data-design="colorful"] #speakerdeck-title:hover::after,
   html[data-design="colorful"] #zenn-title:hover::after,
-  html[data-design="colorful"] #hobby-title:hover::after {
+  html[data-design="colorful"] #hobby-camera-title:hover::after {
     animation: section-heading-underline 520ms cubic-bezier(0.2, 0.7, 0.2, 1);
   }
   html[data-design="colorful"] .site-nav a:hover::after {
@@ -1828,7 +1828,7 @@ html[data-design="colorful"] .site-nav a:focus-visible::after {
   html[data-design="colorful"] #goods-title::after,
   html[data-design="colorful"] #speakerdeck-title::after,
   html[data-design="colorful"] #zenn-title::after,
-  html[data-design="colorful"] #hobby-title::after {
+  html[data-design="colorful"] #hobby-camera-title::after {
     animation: none !important;
   }
   html[data-design="colorful"] .site-nav a::after { animation: none !important; }
@@ -2134,7 +2134,7 @@ html[data-design] .section-heading > div > h2 {
   font-size: clamp(0.9375rem, 1.35vw, 1rem);
   line-height: 1.65;
 }
-#hobby .hobby-clear-file-card h3 { font-size: clamp(1.25rem, 2.3vw, 1.5rem); }
+#goods .hobby-clear-file-card h3 { font-size: clamp(1.25rem, 2.3vw, 1.5rem); }
 .shop-all { font-size: 1.0625rem; }
 .speakerdeck-item-title { font-size: clamp(1rem, 1.5vw, 1.125rem); }
 .speakerdeck-item-meta,
@@ -2278,7 +2278,7 @@ html[data-design] .section-heading > div > h2 {
 .book-cover:hover { background: #e9f4fd; }
 .book-cover:focus-visible { outline: 3px solid #254e73; outline-offset: 3px; }
 #hobby .compact-hobby-item { padding: 0.75rem 0 0; }
-#hobby .clear-file-gallery {
+#goods .clear-file-gallery {
   display: grid;
   grid-template-columns: repeat(3,minmax(0,1fr));
   align-items: start;
@@ -2288,14 +2288,14 @@ html[data-design] .section-heading > div > h2 {
   overflow: visible;
   scroll-snap-type: none;
 }
-#hobby .clear-file-flip-item { width: 86%; max-width: 205px; transform: rotate(var(--file-tilt)); margin-block-start: var(--file-offset); }
-#hobby .clear-file-flip-item:nth-child(1) { --file-tilt: -9deg; --file-offset: 20px; justify-self: start; }
-#hobby .clear-file-flip-item:nth-child(2) { --file-tilt: 6deg; --file-offset: 2px; justify-self: center; }
-#hobby .clear-file-flip-item:nth-child(3) { --file-tilt: -5deg; --file-offset: 25px; justify-self: end; }
-#hobby .clear-file-flip-face { border-radius: 5px; box-shadow: 2px 4px 0 #17345622; }
-#hobby .clear-file-flip:not(.is-flipped):hover .clear-file-flip-inner { transform: none; }
-#hobby .clear-file-flip.is-flipped:hover .clear-file-flip-inner { transform: rotateY(180deg); }
-#hobby .clear-file-flip:hover .clear-file-flip-face { box-shadow: 2px 4px 0 #254e7366; }
+#goods .clear-file-flip-item { width: 86%; max-width: 205px; transform: rotate(var(--file-tilt)); margin-block-start: var(--file-offset); }
+#goods .clear-file-flip-item:nth-child(1) { --file-tilt: -9deg; --file-offset: 20px; justify-self: start; }
+#goods .clear-file-flip-item:nth-child(2) { --file-tilt: 6deg; --file-offset: 2px; justify-self: center; }
+#goods .clear-file-flip-item:nth-child(3) { --file-tilt: -5deg; --file-offset: 25px; justify-self: end; }
+#goods .clear-file-flip-face { border-radius: 5px; box-shadow: 2px 4px 0 #17345622; }
+#goods .clear-file-flip:not(.is-flipped):hover .clear-file-flip-inner { transform: none; }
+#goods .clear-file-flip.is-flipped:hover .clear-file-flip-inner { transform: rotateY(180deg); }
+#goods .clear-file-flip:hover .clear-file-flip-face { box-shadow: 2px 4px 0 #254e7366; }
 @media (max-width: 440px) {
   .book-scatter { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .book-cover span { font-size: 0.71rem; }
@@ -2480,3 +2480,19 @@ html[data-design] .section-heading > div > h2 {
 @media (max-width: 440px) {
   .hero .hero-link-row > a { font-size: clamp(0.72rem, 3.3vw, 0.875rem); }
 }
+
+
+/* Small, non-catalog extras below the LINE sticker collection. */
+.shop-extras {
+  max-width: 35rem;
+  margin: clamp(26px, 5vw, 62px) auto 0;
+  padding-top: 0.8rem;
+  border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+.shop-extras-label { margin: 0 0 0.85rem; font-size: 0.8rem; font-weight: 700; }
+.shop-extras .compact-hobby-item { border: 0; padding: 0; }
+#goods .shop-extras .compact-hobby-item h3 { font-size: 1rem; }
+.shop-extras .card-description { font-size: 0.85rem; }
+.shop-nekofish { display: flex; flex-wrap: wrap; gap: 0.25rem 0.8rem; align-items: baseline; }
+.shop-nekofish .compact-hobby-link { margin: 0; font-size: 0.85rem; }
+#hobby .instagram-hobby-card { border-top: 0; }
