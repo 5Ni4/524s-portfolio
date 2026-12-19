@@ -1245,16 +1245,14 @@ html[data-design="colorful"] .works-section { padding-bottom: 72px; padding-top:
   cursor: pointer;
   display: inline-flex;
   font: inherit;
-  font-size: clamp(0.75rem, 2.5vw, 0.875rem);
-  font-weight: 700;
-  gap: 6px;
+  justify-content: center;
   min-height: 44px;
-  padding: 0 4px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  min-width: 44px;
+  padding: 0;
+  text-decoration: none;
   transition: color 160ms ease;
 }
-.instagram-card-action svg { display: block; flex: none; height: 15px; width: 15px; }
+.instagram-card-action svg { display: block; flex: none; height: 22px; width: 22px; }
 .instagram-card-action:hover { color: #17446a; }
 .instagram-card-action:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
 .instagram-card-action:disabled { cursor: wait; opacity: 0.6; }
