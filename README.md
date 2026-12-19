@@ -12,6 +12,7 @@ R-524 / X: [@524_party](https://x.com/524_party)
 - [ぺたかくし](https://petakakushi-app.r524.workers.dev/)
 - [524のお友達メーカー](https://friends-of-524.pages.dev/)
 - [ぴた壁](https://pitakabe-wallpaper-maker.r524.workers.dev/)
+- [英字がええ字](https://524-moji-maker.pages.dev/)
 
 ## Run locally
 
