@@ -1210,7 +1210,7 @@ html[data-design="colorful"] .works-section { padding-bottom: 72px; padding-top:
 #hobby .instagram-hobby-card {
   align-items: stretch;
   display: grid;
-  gap: 16px;
+  gap: 8px;
   grid-column: 1 / -1;
   grid-template-columns: minmax(0, 1fr);
   min-height: 0;
@@ -1229,32 +1229,39 @@ html[data-design="colorful"] .works-section { padding-bottom: 72px; padding-top:
   padding: 22px;
 }
 #hobby .hobby-clear-file-card .card-content { margin: 0; max-width: none; }
-.instagram-card-heading {
-  align-items: center;
-  display: flex;
-  gap: 18px;
-  justify-content: space-between;
-  width: 100%;
+#hobby .instagram-card-copy .card-description {
+  margin: 5px 0 0;
+  font-size: clamp(0.78rem, 2vw, 0.9rem);
+  line-height: 1.45;
 }
 .instagram-card-copy { min-width: 0; }
-.instagram-card-actions { align-items: center; display: flex; flex: 0 0 auto; gap: 10px; }
+.instagram-card-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: clamp(10px, 3vw, 18px);
+  padding-inline-start: clamp(6px, 1.2vw, 12px);
+}
 .instagram-card-action {
   align-items: center;
   background: transparent;
-  border: 1px solid rgba(16, 45, 60, 0.28);
-  border-radius: 50%;
+  border: 0;
+  border-radius: 4px;
   color: var(--navy);
   cursor: pointer;
-  display: inline-grid;
-  height: 44px;
-  justify-content: center;
-  padding: 0;
-  text-decoration: none;
-  transition: background-color 160ms ease;
-  width: 44px;
+  display: inline-flex;
+  font: inherit;
+  font-size: clamp(0.75rem, 2.5vw, 0.875rem);
+  font-weight: 700;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 4px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 160ms ease;
 }
-.instagram-card-action svg { display: block; height: 23px; width: 23px; }
-.instagram-card-action:hover { background: rgba(16, 45, 60, 0.07); }
+.instagram-card-action svg { display: block; flex: none; height: 15px; width: 15px; }
+.instagram-card-action:hover { color: #17446a; }
 .instagram-card-action:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
 .instagram-card-action:disabled { cursor: wait; opacity: 0.6; }
 .instagram-carousel { min-width: 0; width: 100%; }
@@ -1351,6 +1358,7 @@ html[data-design="colorful"] .works-section { padding-bottom: 72px; padding-top:
   border: 0 !important;
 }
 .instagram-photo > .instagram-media > a { display: none; }
+.instagram-status:empty { position: absolute; }
 .instagram-status { color: var(--navy-soft); font-size: 12px; line-height: 1.5; margin: 0; min-height: 0; }
 .instagram-fallback-image {
   align-items: center;
@@ -2044,21 +2052,7 @@ html[data-design="simple"] #speakerdeck .speakerdeck-card:hover {
     -webkit-line-clamp: unset;
   }
 
-  .instagram-card-heading { gap: clamp(8px, 2.5vw, 14px); }
-  .instagram-card-copy .card-description {
-    font-size: clamp(10px, 3.3vw, 12px);
-    line-height: 1.5;
-    text-wrap: balance;
-  }
-  .instagram-card-actions { gap: 6px; }
-  .instagram-card-action {
-    height: clamp(38px, 12vw, 44px);
-    width: clamp(38px, 12vw, 44px);
-  }
-  .instagram-card-action svg {
-    height: clamp(19px, 6vw, 23px);
-    width: clamp(19px, 6vw, 23px);
-  }
+
 }
 
 .zenn-grid {
@@ -2341,7 +2335,7 @@ html[data-design] .section-heading > div > h2 {
   grid-template-columns: repeat(3, minmax(0,1fr));
   gap: clamp(9px, 2.6vw, 26px);
   max-width: min(100%, 570px);
-  padding: 13px clamp(10px, 2.2vw, 24px) 19px;
+  padding: 7px clamp(10px, 2.2vw, 24px) 12px;
   overflow: visible;
   scroll-snap-type: none;
 }
