@@ -2497,7 +2497,7 @@ html[data-design] .section-heading > div > h2 {
 .shop-nekofish .compact-hobby-link { margin: 0; font-size: 0.85rem; }
 #hobby .instagram-hobby-card { border-top: 0; }
 
-/* OUTPUTS: three covers first; all other links stay visible below. */
+/* OUTPUTS: three covers first; full collections are linked below. */
 .portfolio-books .book-featured {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(14px, 3vw, 32px);
@@ -2510,37 +2510,12 @@ html[data-design] .section-heading > div > h2 {
 .book-featured li:nth-child(3) { --book-tilt: -2deg; --book-offset: 3px; }
 .book-featured .book-label { padding: 10px 12px 12px; font-size: clamp(.83rem, 1.25vw, 1rem); }
 .book-featured .book-label b { overflow-wrap: anywhere; }
-.book-index {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: clamp(12px, 3vw, 28px);
-  max-width: 920px;
-  margin: 0 auto;
-  padding: 0 clamp(14px, 3vw, 28px);
-  list-style: none;
-}
-.book-index-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  min-height: 48px;
-  padding: 8px 5px;
-  border-top: 1px solid #17345638;
-  color: var(--navy);
-  text-decoration: none;
-  font-size: .89rem;
-}
-.book-index-link .book-label { display: grid; gap: 2px; overflow-wrap: anywhere; }
-.book-index-link::after { content: ""; flex: 0 0 6px; height: 6px; border: solid currentColor; border-width: 1px 1px 0 0; rotate: 45deg; }
-.book-index-link:hover { background: #254e730d; }
-.book-index-link:focus-visible { outline: 3px solid #254e73; outline-offset: 2px; }
-html[data-design="simple"] .book-index-link { color: #26313a; }
+.outputs-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 2px auto 0; }
+.outputs-links .shop-all { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin: 0; padding-inline: clamp(14px, 3vw, 29px); text-align: center; }
 
 @media (max-width: 600px) {
   .portfolio-books .book-featured { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .book-featured li:first-child { grid-column: 1 / -1; --book-tilt: -1deg; }
   .book-featured li:first-child .book-cover { max-width: 320px; margin-inline: auto; }
   .book-featured .book-label { padding: 8px; }
-  .book-index { grid-template-columns: minmax(0, 1fr); }
 }
