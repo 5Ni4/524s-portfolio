@@ -39,6 +39,10 @@ node tests/portfolio.cjs http://127.0.0.1:4174/
 
 URLを差し替えると確認版と本番も試験できます。対象を限定する場合は `BROWSERS=chromium` などを指定します。
 
+## SNSでのリンクの表紙
+
+表紙の絵やロゴを変更したら、Playwright を入れた環境で `node scripts/render-social-card.cjs` を実行します。トップのHTMLを使い、操作ボタンやリンクを除いた1200×630pxの [共有用画像](assets/sky/portfolio.png) を生成します。画像も変更に含めてください。
+
 ## 公開
 
 GitHub の `main` を Cloudflare Workers Builds でビルドします。対象は Worker `portfolio` です。GitHub のチェック結果にある確認用URLで公開ファイルと操作を照合した後、確認したバージョンを本番に昇格します。

@@ -30,6 +30,20 @@ async function check(browser, width, height, engine) {
     assert.equal(await find("h1").innerText(), "R-524");
     assert.deepEqual(await find("h2").allTextContents(), ["TOYS", "SHOP", "OUTPUTS", "CAMERA"]);
     assert.equal(await find(".shop-sticker").count(), 8);
+    for (const sticker of await find(".shop-sticker").all()) {
+      const name = await sticker.locator("img").getAttribute("alt");
+      assert(name);
+      assert.equal(await page.getByRole("link", { name, exact: true }).count(), 1);
+    }
+    const share = await find('meta[property="og:image"]').getAttribute("content");
+    assert.equal(share, await find('meta[name="twitter:image"]').getAttribute("content"));
+    assert.equal(share, new URL("assets/sky/portfolio.png", await find('link[rel="canonical"]').getAttribute("href")).href);
+    assert.deepEqual(await page.evaluate(async url => {
+      const image = new Image();
+      image.src = new URL(new URL(url).pathname, location.href);
+      await image.decode();
+      return [image.naturalWidth, image.naturalHeight];
+    }, share), [1200, 630]);
     assert.equal(await find(".book-cover").count(), 3);
     assert.equal(await find(".clear-file-flip").count(), 3);
     assert.equal(await find(".site-nav a").count(), 4);

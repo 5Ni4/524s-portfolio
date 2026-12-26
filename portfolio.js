@@ -165,7 +165,10 @@
   }
 
   for (const sticker of document.querySelectorAll(".shop-sticker")) {
-    sticker.dataset.caption = sticker.querySelector("img").alt;
+    const title = sticker.querySelector("img").alt;
+    sticker.dataset.caption = title;
+    // Keep the visible tooltip and the image alt from being read as two titles.
+    sticker.setAttribute("aria-label", title);
   }
 
   document.querySelectorAll(".clear-file-flip").forEach(button => {
