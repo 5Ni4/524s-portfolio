@@ -1,58 +1,69 @@
 (() => {
-  const storageKey = "r524-portfolio-design";
   const root = document.documentElement;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const themeKey = "r524-portfolio-design";
+  const pauseKey = "r524-portfolio-paused";
 
-  try {
-    if (localStorage.getItem(storageKey) === "colorful") {
-      root.dataset.design = "colorful";
-    }
-  } catch {}
+  // Set both before first paint. A blocked storage API must not block the controls.
+  function read(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
+  }
+  function save(key, value) {
+    try { localStorage.setItem(key, value); } catch {}
+  }
+  if (read(themeKey) === "simple") root.dataset.design = "simple";
+  root.dataset.motion = reduced.matches || read(pauseKey) === "true" ? "off" : "on";
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  const setBrowserColor = () => {
+    themeColor.content = root.dataset.design === "colorful" ? "#39bad7" : "#ffffff";
+  };
+  setBrowserColor();
 
   document.addEventListener("DOMContentLoaded", () => {
-    const button = document.getElementById("design-toggle");
-    if (!button) return;
-    const label = button.querySelector(".theme-current");
-    const themeColor = document.querySelector('meta[name="theme-color"]');
+    const paint = document.getElementById("design-toggle");
+    const label = paint.querySelector(".theme-current");
+    const motion = document.getElementById("motion-toggle");
+    let change;
 
-    const updateButton = () => {
-      const isColorful = root.dataset.design === "colorful";
-      button.setAttribute("aria-pressed", String(isColorful));
-      button.setAttribute("aria-label", `テーマ切り替え。現在は${isColorful ? "524" : "WHITE"}。押すと${isColorful ? "WHITE" : "524"}に切り替え`);
-      if (label) label.textContent = isColorful ? "524" : "WHITE";
-      if (themeColor) themeColor.setAttribute("content", isColorful ? "#39bad7" : "#ffffff");
-    };
-
-    updateButton();
-    button.addEventListener("click", () => {
-      const next = root.dataset.design === "colorful" ? "simple" : "colorful";
-      root.dataset.design = next;
-      updateButton();
-      try {
-        localStorage.setItem(storageKey, next);
-      } catch {}
+    function updateTheme() {
+      const isSky = root.dataset.design === "colorful";
+      label.textContent = isSky ? "524" : "WHITE";
+      paint.setAttribute("aria-pressed", String(isSky));
+      paint.title = isSky ? "白テーマに切り替え" : "524テーマに切り替え";
+      paint.setAttribute("aria-label", label.textContent + "テーマ。" + paint.title);
+      setBrowserColor();
+    }
+    updateTheme();
+    paint.addEventListener("click", () => {
+      change?.skipTransition();
+      const swap = () => {
+        root.dataset.design = root.dataset.design === "colorful" ? "simple" : "colorful";
+        save(themeKey, root.dataset.design);
+        updateTheme();
+      };
+      if (!document.startViewTransition || root.dataset.motion === "off") return swap();
+      const rect = paint.getBoundingClientRect();
+      root.style.setProperty("--paint-x", rect.left + rect.width / 2 + "px");
+      root.style.setProperty("--paint-y", rect.top + rect.height / 2 + "px");
+      change = document.startViewTransition(swap);
     });
 
-    document.querySelectorAll(".clear-file-flip").forEach((flipButton) => {
-      const front = flipButton.querySelector(".clear-file-flip-front");
-      const back = flipButton.querySelector(".clear-file-flip-back");
-
-      const updateFlipButton = () => {
-        const isFlipped = flipButton.classList.contains("is-flipped");
-        const visibleLabel = isFlipped ? flipButton.dataset.backLabel : flipButton.dataset.frontLabel;
-        const nextSide = isFlipped ? "表面" : "裏面";
-        const visibleDescription = isFlipped ? (flipButton.dataset.backDescription || "") : (flipButton.dataset.frontDescription || "");
-
-        flipButton.setAttribute("aria-label", `${visibleLabel}${visibleDescription ? `。${visibleDescription}` : ""}。タップまたはクリックで${nextSide}へ切り替え`);
-        flipButton.setAttribute("aria-pressed", String(isFlipped));
-        front.setAttribute("aria-hidden", String(isFlipped));
-        back.setAttribute("aria-hidden", String(!isFlipped));
-      };
-
-      flipButton.addEventListener("click", () => {
-        flipButton.classList.toggle("is-flipped");
-        updateFlipButton();
-      });
-      updateFlipButton();
+    function setMotion(paused) {
+      root.dataset.motion = paused ? "off" : "on";
+      motion.title = paused ? "動きを再生する" : "動きを止める";
+      motion.setAttribute("aria-label", motion.title);
+      motion.setAttribute("aria-pressed", String(paused));
+      if (paused) change?.skipTransition();
+      document.dispatchEvent(new Event("portfolio:motion"));
+    }
+    setMotion(root.dataset.motion === "off");
+    motion.addEventListener("click", () => {
+      const pause = root.dataset.motion !== "off";
+      setMotion(pause);
+      save(pauseKey, String(pause));
+    });
+    reduced.addEventListener("change", () => {
+      setMotion(reduced.matches || read(pauseKey) === "true");
     });
   });
 })();

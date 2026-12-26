@@ -1,7 +1,7 @@
 (() => {
   const root = document.documentElement;
   const canUseMouse = window.matchMedia("(any-pointer: fine)");
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const shouldDraw = () => root.dataset.motion === "on" && root.dataset.design === "colorful";
 
   if (!canUseMouse.matches) return;
 
@@ -25,13 +25,7 @@
   };
 
   document.addEventListener("pointermove", (event) => {
-    if (
-      root.dataset.design !== "colorful" ||
-      event.pointerType !== "mouse" ||
-      reduceMotion.matches
-    ) {
-      return;
-    }
+    if (!shouldDraw() || event.pointerType !== "mouse") return;
 
     const now = performance.now();
     const dx = lastDot ? event.clientX - lastDot.x : 0;
@@ -58,12 +52,8 @@
   }, { passive: true });
 
   new MutationObserver(() => {
-    if (root.dataset.design !== "colorful") clearDots();
-  }).observe(root, { attributes: true, attributeFilter: ["data-design"] });
-
-  reduceMotion.addEventListener("change", (event) => {
-    if (event.matches) clearDots();
-  });
+    if (!shouldDraw()) clearDots();
+  }).observe(root, { attributes: true, attributeFilter: ["data-design", "data-motion"] });
 
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) clearDots();

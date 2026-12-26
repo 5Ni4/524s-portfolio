@@ -59,19 +59,21 @@
 
   function updateScrollControls() {
     if (!scrollNavigation || !previousPostButton || !nextPostButton) return;
-    const hasOverflow = window.matchMedia("(max-width: 1060px)").matches
+    const hasOverflow = window.matchMedia("(max-width: 540px)").matches
       && instagramPosts.scrollWidth > instagramPosts.clientWidth + 4;
     scrollNavigation.hidden = !hasOverflow;
     previousPostButton.hidden = !hasOverflow;
     nextPostButton.hidden = !hasOverflow;
+    previousPostButton.disabled = instagramPosts.scrollLeft < 3;
+    nextPostButton.disabled = instagramPosts.scrollLeft + instagramPosts.clientWidth >= instagramPosts.scrollWidth - 3;
   }
 
   function scrollToAdjacentPost(direction) {
     const firstPost = instagramPosts.firstElementChild;
     if (!firstPost) return;
-    const gap = Number.parseFloat(getComputedStyle(instagramPosts).columnGap) || 0;
-    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
-    instagramPosts.scrollBy({ left: direction * (firstPost.getBoundingClientRect().width + gap), behavior });
+    const stride = firstPost.nextElementSibling.offsetLeft - firstPost.offsetLeft;
+    const behavior = document.documentElement.dataset.motion === "off" ? "instant" : "smooth";
+    instagramPosts.scrollBy({ left: direction * stride, behavior });
   }
 
   instagramPosts.addEventListener("scroll", updateScrollControls, { passive: true });
@@ -138,7 +140,12 @@
     const selected = pickThreeAtRandom(fresh.length >= 3 ? fresh : instagramShortcodes);
     previousSelection = selected;
     instagramPosts.replaceChildren(...selected.map(createPhotoCard));
-    instagramPosts.scrollLeft = 0;
+    instagramPosts.scrollTo({ left: 0, behavior: "instant" });
+    if (event) {
+      refreshInstagramButton.classList.remove("rolled");
+      void refreshInstagramButton.offsetWidth;
+      refreshInstagramButton.classList.add("rolled");
+    }
     instagramPosts.setAttribute("aria-busy", "false");
     instagramStatus.textContent = event ? "別の写真を3枚表示しました。" : "";
     requestAnimationFrame(updateScrollControls);

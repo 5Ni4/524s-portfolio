@@ -1,29 +1,44 @@
 # R-524 / portfolio
 
-R-524 / X: [@524_party](https://x.com/524_party)
+[ポートフォリオ](https://portfolio.r524.workers.dev/) · [@524_party](https://x.com/524_party) · [デザインシステム](DESIGN.md)
 
-## Published
+HTML、CSS、JavaScript の静的サイト。ビルドにパッケージのインストールは不要です。
 
-- [524s portfolio](https://portfolio.r524.workers.dev/)
+## TOYS
 
-## Works
-
-- [5.24秒](https://five24-seconds-game.r524.workers.dev/)
-- [ぺたかくし](https://petakakushi-app.r524.workers.dev/)
 - [524のお友達メーカー](https://friends-of-524.pages.dev/)
+- [ぺたかくし](https://petakakushi-app.r524.workers.dev/)
+- [たてぱっく](https://5ni4.github.io/tatepack/)
+- [524のアイコン](https://5ni4.github.io/mizuiro-icons/)
 - [ぴた壁](https://pitakabe-wallpaper-maker.r524.workers.dev/)
+- [5.24秒](https://stopwatch.r524.workers.dev/)
+- [524穴埋め算数](https://go-524-math.r524.workers.dev/games/524-math/)
+- [解け！](https://github.com/5Ni4/x-focus-gate/releases/tag/v1.11.0)
 - [英字がええ字](https://524-moji-maker.pages.dev/)
 
-## Run locally
+`index.html` の `.projects-grid` にある `.project-card` が「おまかせ」の抽選対象です。作品の追加はここだけで反映されます。ダウンロードする項目には `.zip` を付けます。
+
+## ローカルでの確認
 
 ```sh
-python3 -m http.server 4174
+sh scripts/build-portfolio.sh
+python3 -m http.server 4174 --bind 127.0.0.1 --directory dist
 ```
 
-Then open <http://127.0.0.1:4174/>.
+[ローカルサイト](http://127.0.0.1:4174/) を開きます。変更後は再ビルドしてください。
 
-### Cloudflare Workers 用のビルド
+## ブラウザー試験
 
-`sh scripts/build-portfolio.sh` で `dist/` を作成します。
-Cloudflare の設定先は Worker `portfolio` です。リリースする前に
-`wrangler versions upload` で確認用 URL を作り、既存ページと画像が残っていることを確認してから、そのバージョンを本番に反映します。
+Playwright がある環境で次のコマンドを実行します。テスト用の依存関係は公開ファイルに含まれません。
+
+```sh
+npm install --no-save --no-package-lock playwright@1.65.1
+npx playwright install chromium webkit firefox
+node tests/portfolio.cjs http://127.0.0.1:4174/
+```
+
+URLを差し替えると確認版と本番も試験できます。対象を限定する場合は `BROWSERS=chromium` などを指定します。
+
+## 公開
+
+GitHub の `main` を Cloudflare Workers Builds でビルドします。対象は Worker `portfolio` です。GitHub のチェック結果にある確認用URLで公開ファイルと操作を照合した後、確認したバージョンを本番に昇格します。
