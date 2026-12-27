@@ -40,8 +40,16 @@
     button.setAttribute('aria-label',m ? full(m)+'の記録へ' : step<0?'最初の月':'最後の月');
     button.onclick=()=>{if(m) location.hash=monthHash(m)};
   }
+  // Share the exact public URL, accessible name and new-tab behavior with the list.
+  function calendarLink(row, cls, fallback){
+    const link = row?.querySelector('a.record');
+    if (!link) return elem(fallback, cls);
+    const copy = link.cloneNode(false);
+    copy.className = cls;
+    return copy;
+  }
   function eventLabel(row){
-    const label=elem('div','entry'), text=elem('div','name');
+    const label=calendarLink(row,'entry','div'), text=elem('div','name');
     // Optional line breaks keep the original spelling intact.
     const parts=row.querySelector('.event').textContent.split(/(?=MeetupOsaka|Catchup|Calendar 20)/);
     parts.forEach((part,i)=>{
@@ -61,7 +69,7 @@
   }
   function showRows(day=''){
     filter=day;
-    for(const button of all('.day-pick')){
+    for(const button of all('button.day-pick')){
       button.setAttribute('aria-pressed',String(button.dataset.date===day));
     }
     const selected=day?[day]:dates.filter(date=>date.startsWith(current));
@@ -95,22 +103,27 @@
         const number=elem('time','day',String(d));
         number.dateTime=date;
         if(!rows.length){cell.append(number);continue}
-        cell.className='marked';
-        const button=elem('button','day-pick');
-        button.type='button';button.dataset.date=date;button.setAttribute('aria-controls','month-items');
-        button.setAttribute('aria-label',m+'月'+d+'日（'+'日月火水木金土'[col]+'）の記録 '+rows.length+'件');
+        cell.className=rows.length===1?'marked single':'marked multiple';
+        const button=calendarLink(rows.length===1 ? rows[0] : null,'day-pick','button');
+        button.dataset.date=date;
         button.append(number.cloneNode(true));
         if(rows.length>1){
           const trail=elem('span','dots');trail.setAttribute('aria-hidden','true');
           rows.forEach(()=>trail.append(elem('i')));
           button.append(trail);
         }
-        button.onclick=()=>{
-          showRows(filter===date?'':date);
-          const first=items.firstElementChild;
-          if(first&&first.getBoundingClientRect().bottom>window.innerHeight-12)
-            first.scrollIntoView({block:'end',behavior:'instant'});
-        };
+        // A single linked activity opens directly. Multiple entries need a choice.
+        if (button.tagName==='BUTTON'){
+          button.type='button';
+          button.setAttribute('aria-controls','month-items');
+          button.setAttribute('aria-label',m+'月'+d+'日（'+'日月火水木金土'[col]+'）の記録 '+rows.length+'件');
+          button.onclick=()=>{
+            showRows(filter===date?'':date);
+            const first=items.firstElementChild;
+            if(first&&first.getBoundingClientRect().bottom>window.innerHeight-12)
+              first.scrollIntoView({block:'end',behavior:'instant'});
+          };
+        }
         const desktop=elem('div','day-block');
         desktop.append(number,...rows.map(eventLabel));
         cell.append(button,desktop);

@@ -35,7 +35,15 @@ nav a:hover{color:var(--ink)}
 h2{font:800 20px/1.5 var(--rounded)}
 .js #archive h2{display:none}
 ul{list-style:none;margin:0;padding:0}
-li{display:grid;align-items:baseline;grid-template-columns:62px minmax(0,1fr) max-content;gap:3px 16px;padding:14px 0;break-inside:avoid}
+li{break-inside:avoid}
+.record{position:relative;display:grid;align-items:baseline;grid-template-columns:62px minmax(0,1fr) max-content;gap:3px 16px;padding:14px 25px 14px 0}
+:is(a.record,a.entry,a.day-pick){color:inherit;text-decoration:none;-webkit-tap-highlight-color:#ffe02440;touch-action:manipulation}
+:is(a.record,a.entry):is(:hover,:focus-visible) :is(.event,.name){text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--teal)}
+a.record::after,.single a.entry::after,.multiple a.entry .roles::after{
+  content:"";width:13px;height:13px;background:var(--teal);
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3 15 15 3M5 3h10v10' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.4'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+a.record::after{position:absolute;right:2px;top:50%;transform:translateY(-50%)}
 li+li{border-top:1px solid var(--line)}
 #archive li.month{border-top:1px dashed #91bab9}
 li time{color:var(--teal);font:900 15px/1.5 Nunito,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.015em;white-space:nowrap}
@@ -68,6 +76,15 @@ tr>.marked:first-child .day{color:#902d20}
 tr>.marked:last-child .day{color:#005572}
 .marked .day::before{content:"";position:absolute;inset:0;background:var(--marker);border-radius:47% 54% 49% 52% / 56% 46% 54% 45%;z-index:-1;transform:rotate(-5deg)}
 .entry{margin-top:5px;min-width:0}
+a.entry{display:block}
+td.single{position:relative}
+.single a.entry::before{content:"";position:absolute;inset:0;z-index:1}
+.single a.entry::after{position:absolute;right:7px;top:9px;width:10px;height:10px}
+.multiple a.entry .roles::after{align-self:center;margin-left:3px;width:10px;height:10px}
+.single:has(a.entry:hover),.single:has(a.entry:focus-visible),.multiple a.entry:is(:hover,:focus-visible),a.record:is(:hover,:focus-visible){background-color:#ffe02419}
+.single a.entry:focus-visible{outline:0}
+.single a.entry:focus-visible::before{outline:3px solid var(--teal);outline-offset:-3px}
+.multiple a.entry:focus-visible{outline-offset:0}
 .entry+.entry{border-top:1px dashed var(--rule);padding-top:7px;margin-top:8px}
 .name{font:800 clamp(12px,1.35vw,14px)/1.38 var(--rounded);line-break:strict;overflow-wrap:anywhere;text-wrap:balance;padding:0 1px}
 .name .unit{white-space:nowrap}
@@ -92,7 +109,7 @@ tr>.marked:last-child .day{color:#005572}
   th{height:30px;font-size:13px}
   td{height:clamp(43px,11.7vw,60px);vertical-align:middle;padding:0}
   .day{height:30px;width:32px;font-size:16px;vertical-align:middle}
-  .day-pick{position:relative;display:block;width:100%;height:100%;min-height:42px}
+  .day-pick{position:relative;display:grid;place-items:center;width:100%;height:100%;min-height:42px}
   .day-pick:focus-visible{outline-offset:-3px}
   .marked .day-pick[aria-pressed=true] .day{color:#fff}
   .day-pick[aria-pressed=true] .day::before{background:var(--ink);box-shadow:0 0 0 2px var(--marker)}
@@ -105,7 +122,7 @@ tr>.marked:last-child .day{color:#005572}
 }
 @media(max-width:580px){
   body{font-size:15px}
-  li{grid-template-columns:48px minmax(0,1fr);gap:1px 12px;padding:11px 0}
+  .record{grid-template-columns:48px minmax(0,1fr);gap:1px 12px;padding:11px 22px 11px 0}
   li time{font-size:14px}
   .role{grid-column:2;font-size:12.5px}
   nav{gap:clamp(8px,3vw,18px)}
@@ -129,12 +146,13 @@ tr>.marked:last-child .day{color:#005572}
   .event{font-size:14px}
 }
 @media print{
+  a.record::after,.single a.entry::after,.multiple a.entry .roles::after{display:none}
   body,body[data-mode=calendar]{width:auto;padding:0 2%;font-size:11pt}
   header{padding:0}.back{display:none}header img{width:65px}.toolbar,#agenda,.day-pick,.months button,.picker select,.picker svg{display:none!important}
   .months{display:flex;justify-content:center}
   .day-block,#archive section[hidden],.js #archive h2{display:block!important}
   #calendar[hidden],#archive[hidden]{display:none!important}
-  h2{break-after:avoid}li{padding:5px 0}html{background:white}
+  h2{break-after:avoid}.record{padding:5px 0}html{background:white}
   .name{font-size:11px}.tag{font-size:10px}
   td{vertical-align:top;height:75px;padding:5px 2px}
   tr{break-inside:avoid}
