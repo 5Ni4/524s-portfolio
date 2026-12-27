@@ -236,7 +236,7 @@ a:hover .external { translate: .09em -.1em; }
   font: 700 clamp(14px, 1.15vw, 18px)/1.7 var(--body); letter-spacing: .05em;
 }
 .poke svg { width: 2.45em; flex: none; translate: 0 -.38em; }
-.hero-art:has(.sound-word:not(:empty)) .poke { visibility: hidden; }
+.hero-art:has(.sound-word:not([hidden]):not(:empty)) .poke { visibility: hidden; }
 .bob { display: block; position: absolute; inset: 0; pointer-events: none; }
 .flyer img {
   /* Align the opaque bounds of the original artwork to the tap target. */
@@ -282,10 +282,9 @@ a:hover .external { translate: .09em -.1em; }
 .sound-word {
   position: absolute; z-index: 2; top: 88%; left: 66%; rotate: -10deg;
   width: 5em; text-align: center; pointer-events: none;
-  font: 800 clamp(22px, 2.4vw, 38px)/1 var(--body);
+  font: 400 clamp(22px, 2.4vw, 38px)/1 "524 Nazo";
   color: var(--ink); text-shadow: 0 3px var(--milk);
 }
-.sound-word.coded { font-family: "524 Nazo"; font-weight: 400; }
 
 
 /* Collections use the same title, action, spacing and caption scales. */

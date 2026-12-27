@@ -7,15 +7,18 @@
   const word = document.querySelector(".sound-word");
   const words = ["ふわっ", "ぴょん", "びゅん", "すいすい", "ぽよん"];
   let turn = 0;
-  let translateTimer;
   let clearTimer;
+
+  // Keep the effect hidden until the custom glyphs can render without a kana fallback.
+  document.fonts?.load('24px "524 Nazo"', words.join("")).then(
+    faces => { word.hidden = faces.length === 0; },
+    () => { word.hidden = true; }
+  );
 
   function finishFlight() {
     hero.classList.remove("flying");
-    clearTimeout(translateTimer);
     clearTimeout(clearTimer);
     word.textContent = "";
-    word.classList.remove("coded");
     art.querySelectorAll(".stardust").forEach(star => star.remove());
   }
 
@@ -37,17 +40,15 @@
     }
   }
 
-  // The trails light up as the paper plane takes off. The sound appears first in 524 Nazo Kana.
+  // The trails light up as the paper plane takes off.
   flyer.addEventListener("click", () => {
     finishFlight();
     word.textContent = words[turn++ % words.length];
-    word.classList.add("coded");
     if (moving()) {
       void flyer.offsetWidth;
       hero.classList.add("flying");
       flingStars();
     }
-    translateTimer = setTimeout(() => word.classList.remove("coded"), 830);
     clearTimer = setTimeout(finishFlight, 1880);
   });
 

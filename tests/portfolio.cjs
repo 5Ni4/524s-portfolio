@@ -84,10 +84,20 @@ async function check(browser, width, height, engine) {
     assert.equal(flight.filter(name => name === "star-pop").length, 12);
     assert(flight.includes("book-hop") && flight.includes("dash-plane"));
     assert.equal(await find(".stardust").count(), 12);
-    await page.waitForFunction(() =>
-      document.fonts.check('24px "524 Nazo"', "ふわっ") &&
-      document.querySelector(".sound-word").textContent === "ふわっ" &&
-      !document.querySelector(".sound-word").classList.contains("coded"));
+    const checkSound = async () => {
+      const sound = find(".sound-word");
+      assert(await sound.isVisible());
+      assert.equal(await sound.textContent(), "ふわっ");
+      assert.match(await sound.evaluate(el => getComputedStyle(el).fontFamily), /524 Nazo/);
+      assert.equal(await find(".poke").isVisible(), false);
+    };
+    await checkSound();
+    // The previous animation changed back to ordinary hiragana after 830 ms.
+    await page.waitForFunction(() => document.querySelector(".sound-word").getAnimations()
+      .some(a => a.animationName === "speak" && a.currentTime >= 1100));
+    await checkSound();
+    await find(".poke").waitFor();
+    assert.equal(await find(".sound-word").textContent(), "");
     await hit(find("#design-toggle"));
     await assertState("html", "data-design", "simple");
     await page.waitForTimeout(720);
@@ -155,6 +165,20 @@ async function check(browser, width, height, engine) {
   } finally { await context.close(); }
 }
 
+async function missingSoundFont(browser, engine) {
+  const page = await browser.newPage({ reducedMotion: "no-preference" });
+  try {
+    await page.route("**/nazo-sounds.woff2", route => route.abort());
+    await page.goto(base);
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator(".flyer").click();
+    await page.locator(".hero.flying").waitFor();
+    assert.equal(await page.locator(".sound-word").isVisible(), false);
+    assert(await page.locator(".poke").isVisible());
+    console.log(engine, "no fallback kana when font unavailable OK");
+  } finally { await page.close(); }
+}
+
 async function layout(browser, engine) {
   const page = await browser.newPage({ reducedMotion: "reduce", locale: "ja-JP" });
   try {
@@ -207,6 +231,7 @@ async function layout(browser, engine) {
       await layout(browser, engine);
       await check(browser, 390, 844, engine);
       await check(browser, 1440, 900, engine);
+      await missingSoundFont(browser, engine);
     } finally { await browser.close(); }
   }
 })().catch(error => { console.error(error); process.exitCode = 1; });
