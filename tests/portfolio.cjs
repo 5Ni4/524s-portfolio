@@ -199,6 +199,11 @@ async function layout(browser, engine) {
                 Math.min(a.bottom, b.bottom) > Math.max(a.top, b.top) + 1) errors.push(x + " overlaps " + y);
           }
           avoid(".brand", ".site-nav");
+          // The last yellow droplet ends at (1394, 1499) in the 2048px source.
+          const frame = box(".brand-icon"), icon = box(".brand-icon img");
+          const dx = icon.left + icon.width * 1394 / 2048 - (frame.left + frame.width / 2);
+          const dy = icon.top + icon.height * 1499 / 2048 - (frame.top + frame.height / 2);
+          if (Math.hypot(dx, dy) > frame.width / 2 - 1) errors.push("clipped 524 droplet");
           avoid(".header-controls", ".site-nav");
           avoid(".random-toy", ".toys .section-heading svg:last-child");
           avoid(".site-header", ".eyebrow");

@@ -127,7 +127,8 @@ a:hover .external { translate: .09em -.1em; }
 .brand, .site-nav, .site-nav a, .header-controls, .socials, .socials a { display: flex; align-items: center; }
 .brand { justify-self: start; gap: 9px; font-size: 1.46em; letter-spacing: .005em; }
 .brand-icon { width: 2.1em; height: 2.1em; border-radius: 50%; overflow: hidden; transition: rotate var(--fast) var(--bounce); }
-.brand-icon img { width: 160%; max-width: none; margin: -24% 0 0 -30%; }
+/* Keep both yellow droplets inside the circular crop, including on the white theme. */
+.brand-icon img { width: 148%; max-width: none; margin: -21% 0 0 -25%; }
 .brand:hover .brand-icon { rotate: -14deg; }
 .site-nav { justify-content: center; gap: clamp(18px, 3.2vw, 58px); }
 .site-nav a { gap: .35em; min-height: 44px; position: relative; letter-spacing: .025em; }
