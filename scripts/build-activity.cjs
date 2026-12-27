@@ -42,13 +42,13 @@ for (const [year, events] of years) {
   const list = events.map(({ date, event, category, url, linkLabel, slides }, i) => {
     const [, month, day] = date.split("-");
     const divider = i && events[i - 1].date.slice(5, 7) !== month ? ' class="month"' : "";
-    const details = `<time datetime="${date}">${month}<span>/</span>${day}</time>` +
-      `<span class="event">${escape(event)}</span><span class="role">${escape(category)}</span>`;
+    const details = `<time datetime="${date}">${month}<span>/</span>${day}</time> ` +
+      `<span class="event">${escape(event)}</span> <span class="role">${escape(category)}</span>`;
     if (!url) return `<li${divider}><div class="record">${details}</div></li>`;
     const kind = linkLabel || (category.includes("執筆") ? "執筆記事" : "イベントページ");
     const link = (cls, href, name, contents) => {
       const title = name + "を新しいタブで開く";
-      const label = `${year}年${Number(month)}月${Number(day)}日 ${event}（${category}）${title}`;
+      const label = `${year}/${month}/${day} ${event} ${category} ${title}`;
       return `<a class="${cls}" href="${escape(href)}" target="_blank" rel="noopener noreferrer" ` +
         `title="${escape(title)}" aria-label="${escape(label)}">${contents}</a>`;
     };

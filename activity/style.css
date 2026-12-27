@@ -1,5 +1,5 @@
-@font-face{font-family:"Rounded M+";font-weight:700;font-display:swap;src:url("../assets/fonts/activity-Bold.woff2?v=3") format("woff2")}
-@font-face{font-family:"Rounded M+";font-weight:800;font-display:swap;src:url("../assets/fonts/activity-ExtraBold.woff2") format("woff2")}
+@font-face{font-family:"Rounded M+";font-weight:700;font-display:swap;src:url("../assets/fonts/activity-Bold.woff2?v=4") format("woff2")}
+@font-face{font-family:"Rounded M+";font-weight:800;font-display:swap;src:url("../assets/fonts/activity-ExtraBold.woff2?v=2") format("woff2")}
 @font-face{font-family:Nunito;font-weight:900;font-display:swap;src:url("../assets/fonts/nunito-heavy.woff2") format("woff2")}
 *{box-sizing:border-box}
 :root[data-design="simple"]{--paper:#fff}
@@ -65,7 +65,7 @@ li+li{border-top:1px solid var(--line)}
 #archive li.first{border-top:0}
 li time{color:var(--teal);font:900 15px/1.5 Nunito,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.015em;white-space:nowrap}
 li time span{padding:0 2px;color:#628e95;font-size:.9em}
-.event{line-break:strict;overflow-wrap:anywhere;white-space:pre-wrap;text-wrap:pretty}
+.event{line-break:strict;overflow-wrap:anywhere;white-space:pre-wrap;word-break:auto-phrase;text-wrap:balance}
 .role{font-size:13px;color:var(--teal);letter-spacing:.03em;white-space:nowrap}
 .months{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:12px 0}
 .months button{color:var(--teal);font-size:15px;display:flex;align-items:center;line-height:1.25;justify-self:start;gap:5px;min-height:44px;min-width:44px;white-space:nowrap}

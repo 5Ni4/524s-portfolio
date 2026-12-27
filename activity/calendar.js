@@ -173,6 +173,10 @@
             if(first&&first.getBoundingClientRect().bottom>window.innerHeight-12)
               first.scrollIntoView({block:'end',behavior:'instant'});
           };
+        }else{
+          const name=rows[0].querySelector('.event').textContent;
+          const role=rows[0].querySelector('.role').textContent;
+          button.setAttribute('aria-label',y+'年'+m+'月'+d+'日 '+name+' '+role+' '+button.title);
         }
         const desktop=elem('div','day-block');
         desktop.append(number,...rows.flatMap(eventLabel));
