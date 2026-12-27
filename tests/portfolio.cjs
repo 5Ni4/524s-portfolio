@@ -28,7 +28,7 @@ async function check(browser, width, height, engine) {
     assert.equal(res.status(), 200);
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await find("h1").innerText(), "R-524");
-    assert.deepEqual(await find("h2").allTextContents(), ["TOYS", "SHOP", "OUTPUTS", "CAMERA"]);
+    assert.deepEqual(await find("h2").allTextContents(), ["TOYS", "SHOP", "OUTPUTS", "CAMERA", "学生の頃"]);
     assert.equal(await find(".shop-sticker").count(), 8);
     for (const sticker of await find(".shop-sticker").all()) {
       const name = await sticker.locator("img").getAttribute("alt");
@@ -49,11 +49,11 @@ async function check(browser, width, height, engine) {
       return [image.naturalWidth, image.naturalHeight];
     }, share), [1200, 630]);
     assert.equal(await find(".book-cover").count(), 3);
-    const earlyWork = find("#student-days");
-    assert.match(await earlyWork.ariaSnapshot(), /^- group "学生の頃":/);
+    const earlyWork = find("main > #hobby + #student-days:last-child");
+    assert.match(await earlyWork.ariaSnapshot(), /^- region "学生の頃":/);
     assert.deepEqual(await earlyWork.locator("h3").allTextContents(), ["クリアファイル", "ねこふぃっしゅ"]);
     assert.deepEqual(await earlyWork.locator("figcaption").allTextContents(), ["2014", "2015", "2016"]);
-    const neko = earlyWork.locator(".shop-nekofish");
+    const neko = earlyWork.locator(".nekofish");
     assert.match(await neko.locator(".card-description").innerText(), /大きな魚の背に、猫がちょこん。\s*中3のころ、落書きから生まれました。/);
     assert.equal(await neko.locator("img").getAttribute("src"), "assets/nekofish.png");
     assert.equal(await earlyWork.locator(".compact-hobby-link").getAttribute("href"),
@@ -170,6 +170,8 @@ async function layout(browser, engine) {
           avoid(".site-header", ".eyebrow");
           avoid(".about", ".socials");
           avoid(".socials a:last-child", ".cloud-small");
+          avoid(".instagram-card-actions", "#student-days-title");
+          avoid("#student-days", ".site-footer");
           const hint = box(".poke");
           if (hint.right > innerWidth || hint.left < 0) errors.push("clipped 524 hint");
           for (const description of document.querySelectorAll("#student-days .card-description")) {
