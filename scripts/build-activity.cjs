@@ -9,14 +9,21 @@ const escape = (s) => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replace
 const years = new Map();
 const unique = new Set();
 
+function checkLink(url, date) {
+  const target = new URL(url);
+  assert(target.protocol === "https:" && !target.username && !target.password && !/\s/.test(url),
+    "Expected an HTTPS link on " + date);
+}
+
 for (const row of rows) {
-  const { date, event, category, url } = row;
+  const { date, event, category, url, slides } = row;
   assert(/^\d{4}-\d{2}-\d{2}$/.test(date) && new Date(date).toISOString().slice(0, 10) === date, date);
   assert(event.trim() && category.trim(), "Missing event name or role on " + date);
-  if (url !== undefined) {
-    const target = new URL(url);
-    assert(target.protocol === "https:" && !target.username && !target.password && !/\s/.test(url),
-      "Expected an HTTPS event or article link on " + date);
+  if (url !== undefined) checkLink(url, date);
+  if (slides !== undefined) {
+    assert(url && category.split("・").includes("登壇") && slides?.title?.trim() && slides.url !== url,
+      "Expected a separate deck and title for a talk on " + date);
+    checkLink(slides.url, date);
   }
   const key = JSON.stringify([date, event, category]);
   assert(!unique.has(key), "Duplicate entry " + key);
@@ -32,17 +39,21 @@ const links = [];
 const sections = [];
 for (const [year, events] of years) {
   links.push(`<a href="#y${year}" data-year="${year}" aria-label="${year}年">${year}<span>年</span></a>`);
-  const list = events.map(({ date, event, category, url, linkLabel }, i) => {
+  const list = events.map(({ date, event, category, url, linkLabel, slides }, i) => {
     const [, month, day] = date.split("-");
     const divider = i && events[i - 1].date.slice(5, 7) !== month ? ' class="month"' : "";
     const details = `<time datetime="${date}">${month}<span>/</span>${day}</time>` +
       `<span class="event">${escape(event)}</span><span class="role">${escape(category)}</span>`;
     if (!url) return `<li${divider}><div class="record">${details}</div></li>`;
     const kind = linkLabel || (category.includes("執筆") ? "執筆記事" : "イベントページ");
-    const title = kind + "を新しいタブで開く";
-    const label = `${year}年${Number(month)}月${Number(day)}日 ${event}（${category}）${title}`;
-    return `<li${divider}><a class="record" href="${escape(url)}" target="_blank" rel="noopener noreferrer" ` +
-      `title="${escape(title)}" aria-label="${escape(label)}">${details}</a></li>`;
+    const link = (cls, href, name, contents) => {
+      const title = name + "を新しいタブで開く";
+      const label = `${year}年${Number(month)}月${Number(day)}日 ${event}（${category}）${title}`;
+      return `<a class="${cls}" href="${escape(href)}" target="_blank" rel="noopener noreferrer" ` +
+        `title="${escape(title)}" aria-label="${escape(label)}">${contents}</a>`;
+    };
+    const deck = slides ? link("slides", slides.url, `登壇資料「${slides.title}」`, "<span>登壇資料</span>") : "";
+    return `<li${divider}>${link("record", url, kind, details)}${deck}</li>`;
   });
   sections.push(`<section id="y${year}" aria-label="${year}年"><h2>${year}年</h2><ul>\n${list.join("\n")}\n</ul></section>`);
 }

@@ -2,8 +2,11 @@
 const assert = require("node:assert/strict");
 const playwright = require("playwright");
 const events = require("../activity/events.json")
-  .map(({date, event, category, url}) => ({date, event, category, url: url || null}))
+  .map(({date, event, category, url, slides}) => ({
+    date, event, category, url: url || null, slides: slides?.url || null,
+  }))
   .sort((a, b) => b.date.localeCompare(a.date));
+const talks = events.filter(e => e.slides);
 const months = [...new Set(events.map(row => row.date.slice(0, 7)))];
 const base = process.argv[2] || "http://127.0.0.1:4174/";
 const url = new URL("activity/", base).href;
@@ -24,6 +27,7 @@ async function check(browser, width, engine) {
     event: li.querySelector(".event").textContent,
     category: li.querySelector(".role").textContent,
     url: li.querySelector("a.record")?.getAttribute("href") || null,
+    slides: li.querySelector("a.slides")?.getAttribute("href") || null,
   })));
   // Intercept the tab navigation so tests can exercise real clicks without sending traffic to hosts.
   const openRecord = async (locator, expected, position) => {
@@ -46,15 +50,23 @@ async function check(browser, width, engine) {
     const link = page.getByRole("link", {name: "活動の記録を見る", exact: true});
     assert.equal(await link.count(), 1);
     if (mobile) await page.click("#design-toggle");
+    await page.evaluate(() => document.fonts.ready);
+    await link.evaluate(el => el.scrollIntoView({block: "center", behavior: "instant"}));
     await link.click();
     await page.waitForURL(url);
     assert.equal(await page.locator("#archive").isVisible(), true);
     if (mobile) assert.equal(await page.getAttribute("html", "data-design"), "simple");
     assert.deepEqual(await rows("#archive li"), events);
-    const targets = [...new Set(events.filter(e => e.url).map(e => e.url.split("#")[0]))];
-    await page.context().route(u => targets.includes(u.href.split("#")[0]), route =>
+    const targets = new Set(events.flatMap(e => [e.url, e.slides]).filter(Boolean).map(u => u.split("#")[0]));
+    await page.context().route(u => targets.has(u.href.split("#")[0]), route =>
       route.fulfill({status: 200, contentType: "text/html", body: "<title>Link check</title>"}));
     await openRecord(page.locator("#archive a.record:visible").first(), events.find(e => e.url).url, {x: 10, y: 12});
+    const firstTalk = talks.find(e => e.date.startsWith(months[0].slice(0,4)));
+    if (firstTalk) {
+      const talk = page.locator("#archive li:visible").filter({has: page.locator(`a.slides[href="${firstTalk.slides}"]`)}).first();
+      await openRecord(talk.locator("a.slides"), firstTalk.slides);
+      await openRecord(talk.locator(".event"), firstTalk.url);
+    }
     await page.click("[data-view=calendar]");
     await page.waitForSelector("#days td");
     assert.deepEqual(await page.locator("#month option").evaluateAll(os => os.map(o => o.value)), months);
@@ -75,11 +87,12 @@ async function check(browser, width, engine) {
           event: el.querySelector(".name").textContent,
           category: [...el.querySelectorAll(".tag")].map(el => el.textContent).join("・"),
           url: el.getAttribute("href"),
+          slides: el.nextElementSibling?.matches("a.slides") ? el.nextElementSibling.getAttribute("href") : null,
         }));
         const dayTargets = [...document.querySelectorAll("#days td.marked")].every(td => {
           const items = td.querySelectorAll(".entry");
           const picker = td.querySelector(".day-pick");
-          const direct = items.length === 1 && items[0].matches("a");
+          const direct = items.length === 1 && items[0].matches("a") && !td.querySelector("a.slides");
           return direct ? picker.href === items[0].href && !picker.hasAttribute("aria-pressed")
             : picker.matches("button[aria-controls=month-items]");
         });
@@ -103,6 +116,23 @@ async function check(browser, width, engine) {
       assert(view.aligned && view.loaded && !view.overflow, JSON.stringify({m, view}));
       assert.equal(view.visible, !mobile);
       if (mobile) assert.deepEqual(await rows("#month-items li:visible"), expected);
+      for (const talk of expected.filter(e => e.slides)) {
+        const cell = page.locator(`#days td[data-date="${talk.date}"]`);
+        if (mobile) {
+          await cell.locator("button.day-pick").tap();
+          assert.deepEqual(await rows("#month-items li:visible"), expected.filter(e => e.date === talk.date));
+        }
+        const area = mobile ? page.locator("#month-items") : cell;
+        const deck = area.locator(`a.slides[href="${talk.slides}"]`);
+        assert.equal(await deck.innerText(), "登壇資料");
+        assert((await deck.getAttribute("aria-label")).includes(talk.event));
+        await openRecord(deck, talk.slides);
+        if (talk === firstTalk) {
+          const event = area.locator(mobile ? "a.record" : "a.entry").filter({hasText: talk.event});
+          await openRecord(event.locator(mobile ? ".event" : ".name"), talk.url);
+        }
+        if (mobile) await page.tap("#reset-day");
+      }
       if (m === months[0]) assert(await page.isDisabled("#next"));
       if (m === months.at(-1)) assert(await page.isDisabled("#prev"));
       const article = expected.find(e => e.category === "執筆" && e.url);
@@ -150,6 +180,7 @@ async function check(browser, width, engine) {
       await plain.goto(url);
       assert.equal(await plain.locator("#archive li:visible").count(), events.length);
       assert.equal(await plain.locator("#archive a.record:visible").count(), events.filter(e => e.url).length);
+      assert.equal(await plain.locator("#archive a.slides:visible").count(), talks.length);
     } finally { await browser.close(); }
   }
 })().catch(error => { console.error(error); process.exitCode = 1; });

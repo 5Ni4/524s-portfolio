@@ -65,7 +65,8 @@
       roles.append(tag);
     });
     label.append(text,roles);
-    return label;
+    const slides=row.querySelector('a.slides');
+    return slides ? [label, slides.cloneNode(true)] : [label];
   }
   function showRows(day=''){
     filter=day;
@@ -104,7 +105,8 @@
         number.dateTime=date;
         if(!rows.length){cell.append(number);continue}
         cell.className=rows.length===1?'marked single':'marked multiple';
-        const button=calendarLink(rows.length===1 ? rows[0] : null,'day-pick','button');
+        const hasSlides=rows.some(row=>row.querySelector('a.slides'));
+        const button=calendarLink(rows.length===1 && !hasSlides ? rows[0] : null,'day-pick','button');
         button.dataset.date=date;
         button.append(number.cloneNode(true));
         if(rows.length>1){
@@ -112,11 +114,13 @@
           rows.forEach(()=>trail.append(elem('i')));
           button.append(trail);
         }
-        // A single linked activity opens directly. Multiple entries need a choice.
+        // On small screens, show the agenda first when a day has multiple destinations.
         if (button.tagName==='BUTTON'){
           button.type='button';
           button.setAttribute('aria-controls','month-items');
-          button.setAttribute('aria-label',m+'月'+d+'日（'+'日月火水木金土'[col]+'）の記録 '+rows.length+'件');
+          const detail=hasSlides?'、登壇資料あり':'';
+          if(hasSlides)button.classList.add('has-slides');
+          button.setAttribute('aria-label',m+'月'+d+'日（'+'日月火水木金土'[col]+'）の記録 '+rows.length+'件'+detail);
           button.onclick=()=>{
             showRows(filter===date?'':date);
             const first=items.firstElementChild;
@@ -125,7 +129,7 @@
           };
         }
         const desktop=elem('div','day-block');
-        desktop.append(number,...rows.map(eventLabel));
+        desktop.append(number,...rows.flatMap(eventLabel));
         cell.append(button,desktop);
       }
       body.append(tr);
