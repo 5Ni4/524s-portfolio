@@ -10,7 +10,8 @@ const listRows = items => items.map(({calendarName, ...item}) => item);
 const calendarRows = items => items.map(({calendarName, ...item}) => ({...item, event: calendarName}));
 const talks = events.filter(e => e.slides);
 const filters = ["登壇", "運営", "参加", "会場", "出展", "執筆"];
-const months = [...new Set(events.map(row => row.date.slice(0, 7)))];
+const years = [...new Set(events.map(row => row.date.slice(0, 4)))];
+const months = years.flatMap(year => Array.from({length:12}, (_,i) => year + "-" + String(12-i).padStart(2,"0")));
 const base = process.argv[2] || "http://127.0.0.1:4174/";
 const url = new URL("activity/", base).href;
 const engines = (process.env.BROWSERS || "chromium,webkit,firefox").split(",");
@@ -57,18 +58,21 @@ async function check(browser, width, engine) {
     const calendar = period.length === 7;
     const matching = events.filter(e => !roles.length || roles.some(r => e.category.split("・").includes(r)));
     const expected = matching.filter(e => e.date.startsWith(period));
-    assert(expected.length);
+    if (!calendar) assert(expected.length);
     assert.deepEqual(await page.locator("[data-category][aria-pressed=true]").allTextContents(), roles.length ? roles : ["すべて"]);
     assert.deepEqual(new URL(page.url()).searchParams.getAll("role"), roles);
     assert.equal(await page.locator("#result-count b").innerText(), String(expected.length));
     assert.equal(await page.getAttribute("nav [aria-current]", "data-year"), period.slice(0, 4));
     assert.deepEqual(await page.locator("nav a[href]").evaluateAll(as => as.map(a => a.dataset.year)),
-      [...new Set(matching.map(e => e.date.slice(0, 4)))]);
+      calendar ? years : [...new Set(matching.map(e => e.date.slice(0, 4)))]);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
     if (calendar) {
       expected.sort((a, b) => a.date.localeCompare(b.date));
-      assert.deepEqual(await page.locator("#month option").evaluateAll(os => os.map(o => o.value)),
-        [...new Set(matching.map(e => e.date.slice(0, 7)))]);
+      assert.equal(await page.inputValue("#month"), period);
+      assert.deepEqual(await page.locator("#month option").evaluateAll(os => os.map(o => [o.value, o.text])),
+        months.map(m => [m, m.slice(0,4)+"年"+Number(m.slice(5))+"月　"+matching.filter(e=>e.date.startsWith(m)).length+"件"]));
+      assert.equal(await page.isVisible("#empty-month"), !expected.length);
+      assert.equal(await page.isVisible("#show-all"), !expected.length && events.some(e=>e.date.startsWith(period)));
       assert.deepEqual(await page.locator("#days td.marked").evaluateAll(cs => cs.map(c => c.dataset.date)),
         [...new Set(expected.map(e => e.date))]);
       assert.deepEqual(await page.locator("#days .name").allTextContents(), expected.map(e => e.calendarName));
@@ -139,7 +143,9 @@ async function check(browser, width, engine) {
           aligned: dates.every(td => new Date(td.dataset.date).getUTCDay() === td.cellIndex),
           overflow: document.documentElement.scrollWidth > innerWidth,
           loaded: art.naturalWidth > 0 && art.currentSrc === art.src,
-          visible: document.querySelector(".entry").offsetWidth > 0,
+          visible: !!document.querySelector(".entry")?.offsetWidth,
+          empty: !document.querySelector("#empty-month").hidden,
+          count: Number(document.querySelector("#result-count b").textContent),
         };
       });
       assert.deepEqual(view.entries, calendarRows(expected), m);
@@ -155,7 +161,13 @@ async function check(browser, width, engine) {
       assert.equal(view.year, m.slice(0, 4));
       assert.equal(view.days, new Date(Date.UTC(Number(m.slice(0, 4)), Number(m.slice(5)), 0)).getUTCDate());
       assert(view.aligned && view.loaded && !view.overflow, JSON.stringify({m, view}));
-      assert.equal(view.visible, !mobile);
+      assert.equal(view.visible, !mobile && expected.length > 0);
+      assert.equal(view.count, expected.length);
+      assert.equal(view.empty, !expected.length);
+      if (!expected.length) {
+        assert.equal(await page.innerText("#empty-message"), "この月の記録はありません");
+        assert.equal(await page.locator("#days .day-pick").count(), 0);
+      }
       if (mobile) assert.deepEqual(await rows("#month-items li:visible"), calendarRows(expected));
       for (const talk of expected.filter(e => e.slides)) {
         const cell = page.locator(`#days td[data-date="${talk.date}"]`);
@@ -182,6 +194,41 @@ async function check(browser, width, engine) {
         await openRecord(day, article.url, {x: 8, y: 10});
       }
     }
+    const step = async (id, period) => {
+      await page.click(id);
+      await page.waitForURL(u => u.hash === "#calendar-" + period);
+      await page.waitForSelector(`td[data-date="${period}-01"]`);
+    };
+    await choose("2026-09");
+    await step("#next", "2026-10");
+    await verifyFilter("2026-10");
+    await step("#next", "2026-11");
+    await page.reload();
+    await verifyFilter("2026-11");
+    await step("#next", "2026-12");
+    await step("#prev", "2026-11");
+    await page.goBack();
+    await verifyFilter("2026-12");
+    await page.goForward();
+    await verifyFilter("2026-11");
+    await page.click('[data-view="list"]');
+    await page.waitForSelector("#y2026:visible");
+    await page.click('[data-view="calendar"]');
+    await page.waitForSelector('td[data-date="2026-11-01"]');
+    await choose("2025-12");
+    await step("#next", "2026-01");
+    await step("#prev", "2025-12");
+    await selectRole("運営");
+    await verifyFilter("2025-12", "運営");
+    assert.equal(await page.innerText("#empty-message"), "選んだカテゴリの記録はありません");
+    await step('[data-year="2024"]', "2024-12");
+    await verifyFilter("2024-12", "運営");
+    await step("#next", "2025-01");
+    await verifyFilter("2025-01", "運営");
+    await step('[data-year="2026"]', "2026-01");
+    await verifyFilter("2026-01", "運営");
+    await page.click("#show-all");
+    await verifyFilter("2026-01");
     await choose("2026-04");
     if (mobile) {
       await page.tap('.day-pick[data-date="2026-04-19"]');

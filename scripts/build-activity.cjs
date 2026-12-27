@@ -63,16 +63,26 @@ for (const [year, events] of years) {
   sections.push(`<section id="y${year}" aria-label="${year}年"><h2>${year}年</h2><ul>\n${list.join("\n")}\n</ul></section>`);
 }
 
-// Only publish the small illustrations in use, never the source records or templates.
+// Empty months use the same seasonal artwork from another year when available.
 const images = {};
+const seasonal = {};
+const months = [...years.keys()].flatMap(year =>
+  Array.from({length: 12}, (_, i) => year + "-" + String(i + 1).padStart(2, "0")));
 fs.mkdirSync(path.join(destination, "art"), { recursive: true });
-for (const month of new Set(["2026-07", ...rows.map(row => row.date.slice(0, 7))])) {
+for (const month of months) {
   const file = "art/" + month + ".webp";
   if (!fs.existsSync(path.join(source, file))) continue;
   fs.copyFileSync(path.join(source, file), path.join(destination, file));
   images[month] = file;
+  seasonal[month.slice(5)] ??= file;
 }
 assert(images["2026-07"], "Missing archive illustration");
+for (const month of months) {
+  const number = month.slice(5);
+  // October has no dedicated illustration yet. Avoid repeating July's art within a year.
+  const fallback = month === "2025-10" ? images["2026-09"] : images["2025-07"];
+  images[month] ??= seasonal[number] || fallback || images["2026-07"];
+}
 const content = { index: links.join(""), sections: sections.join("\n"), art: JSON.stringify(images) };
 const html = fs.readFileSync(path.join(source, "template.html"), "utf8")
   .replace(/@@(\w+)@@/g, (_, key) => {

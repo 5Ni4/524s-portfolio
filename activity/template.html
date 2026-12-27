@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@524_party">
 <link rel="icon" href="../assets/sky/star-524.webp" type="image/webp">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <script>
   try {
     if (localStorage.getItem("r524-portfolio-design") === "simple") {
@@ -63,7 +63,7 @@
       <label class="picker">
         <strong id="heading" aria-hidden="true"></strong>
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg>
-        <select id="month" aria-label="記録のある月を選ぶ"></select>
+        <select id="month" aria-label="表示する月を選ぶ"></select>
       </label>
       <button id="next" type="button"><span></span>
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg>
@@ -79,6 +79,10 @@
         <tbody id="days"></tbody>
       </table>
     </div>
+    <div id="empty-month" hidden>
+      <p id="empty-message" role="status"></p>
+      <button id="show-all" type="button"></button>
+    </div>
     <div id="agenda">
       <div class="filter" hidden>
         <h3 id="day-name"></h3>
@@ -90,6 +94,6 @@
   </div>
 </main>
 <script id="illustrations" type="application/json">@@art@@</script>
-<script src="calendar.js?v=7"></script>
+<script src="calendar.js?v=8"></script>
 </body>
 </html>
