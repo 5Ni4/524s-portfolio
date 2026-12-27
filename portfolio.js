@@ -37,7 +37,7 @@
     }
   }
 
-  // The whole cloud floats with 524. The sound appears first in 524 Nazo Kana.
+  // The trails light up as the paper plane takes off. The sound appears first in 524 Nazo Kana.
   flyer.addEventListener("click", () => {
     finishFlight();
     word.textContent = words[turn++ % words.length];

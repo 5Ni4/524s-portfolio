@@ -19,22 +19,18 @@ const output = path.join(project, "assets", "sky", "portfolio.png");
       .site-header, .section, .site-footer, .scroll-cue, .socials, .poke, .about, .hero-note { display: none; }
       .hero { --spread: 87vw; height: 630px; padding: 0 0 32px; display: grid; align-items: center; }
       .hero-copy { margin-top: -8px; }
-      .hero-art { scale: 1.12; }
+      .hero-art { scale: 1.04; translate: 6% 1%; }
       .eyebrow { font-size: 32px; }
       .logo-title { width: 108%; margin: 10px 0 0 -3%; }
-      .flight { width: 31%; left: 35%; top: -6%; }
       .cloud-west { top: 20%; }
-      .cloud-east { top: 57%; }
-      .cloud-small { width: 9%; right: 49%; top: 74%; }
+      .cloud-east { top: 64%; right: -7%; }
+      .cloud-small { width: 8%; right: 60%; top: 74%; }
       .s1 { left: 6%; top: 70%; }
       .s2 { left: 18%; top: 16%; }
-      .s3 { top: 42%; left: 52.6%; }
-      .s4 { right: 8%; top: 72%; }
-      .s5 { right: 6.2%; top: 76%; }
-      .s6 { right: 9%; top: 20%; }
+      .s6 { right: 9%; top: 16%; }
     ` });
     await page.evaluate(async () => {
-      await document.querySelector(".flyer img").decode();
+      await Promise.all([...document.querySelectorAll(".hero-art img")].map(image => image.decode()));
       await document.fonts.ready;
       if (!document.fonts.check("700 32px Fredoka") || !document.querySelector(".logo-title").offsetWidth) {
         throw new Error("Cover fonts or styles did not load");

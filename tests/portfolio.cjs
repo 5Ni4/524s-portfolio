@@ -40,7 +40,10 @@ async function check(browser, width, height, engine) {
     const coverAlt = await find('meta[property="og:image:alt"]').getAttribute("content");
     assert.equal(coverAlt, await find('meta[name="twitter:image:alt"]').getAttribute("content"));
     assert(coverAlt.includes(await find(".flyer img").getAttribute("alt")));
-    assert.equal(await find(".flyer .cloud-seat").count(), 1);
+    assert.equal(await find(".flyer img").getAttribute("src"), "assets/sky/star-524.webp");
+    assert.equal(await find(".star-map .guide-stars use").count(), 12);
+    assert.equal(await find(".constellation .plane").count(), 1);
+    assert.equal(await find(".constellation .star-book").evaluate(async img => { await img.decode(); return img.naturalWidth; }), 480);
     assert.equal(share, new URL("assets/sky/portfolio.png", await find('link[rel="canonical"]').getAttribute("href")).href);
     assert.deepEqual(await page.evaluate(async url => {
       const image = new Image();
@@ -71,8 +74,15 @@ async function check(browser, width, height, engine) {
     assert.equal(new Set(toyLinks).size, 9);
     await assertState("html", "data-design", "colorful");
     await assertState("html", "data-motion", "on");
+    const skyAnimations = () => find(".constellation").evaluate(el =>
+      el.getAnimations({ subtree: true }).map(animation => animation.animationName));
+    const floating = await skyAnimations();
+    assert(floating.includes("tracing") && floating.includes("lift-book"));
     await hit(find(".flyer"));
     await find(".hero.flying").waitFor();
+    const flight = await skyAnimations();
+    assert.equal(flight.filter(name => name === "star-pop").length, 12);
+    assert(flight.includes("book-hop") && flight.includes("dash-plane"));
     assert.equal(await find(".stardust").count(), 12);
     await page.waitForFunction(() =>
       document.fonts.check('24px "524 Nazo"', "ふわっ") &&

@@ -208,20 +208,29 @@ a:hover .external { translate: .09em -.1em; }
 .socials svg { width: 1.18em; height: 1.18em; }
 .socials a:last-child svg { width: 1.4em; height: 1.4em; }
 .socials a::after { bottom: .4em; }
-.hero-art { position: relative; aspect-ratio: 1.19; isolation: isolate; }
+.hero-art { position: relative; aspect-ratio: 1.2; isolation: isolate; }
+.constellation { position: absolute; inset: 0; pointer-events: none; }
+.star-map { width: 100%; overflow: visible; fill: var(--cloud); }
+.star-lines {
+  fill: none; stroke: var(--cloud); stroke-width: 5.3;
+  stroke-dasharray: 3 15; stroke-linecap: round;
+}
+.guide-stars use { transform-origin: 0 0; }
+.star-book {
+  position: absolute; width: 25%; left: -2%; top: 81%;
+  transform-origin: 48% 67%;
+}
+.plane {
+  position: absolute; width: 23%; right: 0; top: 24%;
+  rotate: -9deg; filter: drop-shadow(0 3px 0 #05566b16);
+}
 .flyer {
-  position: absolute;
-  z-index: 1;
-  width: 78%;
-  left: 6%;
-  height: 98%;
-  top: 6%;
-  border-radius: 50%;
-  cursor: pointer;
-  touch-action: manipulation;
+  position: absolute; z-index: 1;
+  width: 57.5%; aspect-ratio: 1; left: 16%; top: 14%;
+  border-radius: 50%; cursor: pointer; touch-action: manipulation;
 }
 .poke {
-  position: absolute; top: 91%; left: 86%; rotate: -9deg;
+  position: absolute; top: 105%; left: 85%; rotate: -9deg;
   display: flex; align-items: flex-end; gap: 5px; white-space: nowrap;
   padding-block: 8px; margin-block: -8px;
   font: 700 clamp(14px, 1.15vw, 18px)/1.7 var(--body); letter-spacing: .05em;
@@ -229,21 +238,16 @@ a:hover .external { translate: .09em -.1em; }
 .poke svg { width: 2.45em; flex: none; translate: 0 -.38em; }
 .hero-art:has(.sound-word:not(:empty)) .poke { visibility: hidden; }
 .bob { display: block; position: absolute; inset: 0; pointer-events: none; }
-.cloud-seat {
-  position: absolute; width: 107%; max-width: none; left: -3.5%; top: 60%;
-  filter: url(#deckle) drop-shadow(0 5px 0 #14758c30);
-  transform-origin: 50% 56%;
-}
 .flyer img {
-  width: 136%; max-width: none; position: absolute;
-  left: -18%; top: -19%;
+  /* Align the opaque bounds of the original artwork to the tap target. */
+  width: 145%; max-width: none; position: absolute;
+  left: -20.8%; top: -21.4%;
   transition: scale .44s var(--bounce), rotate .48s var(--bounce);
-  transform-origin: 50% 74%;
 }
 .flyer:is(:hover,:focus-visible) img { rotate: -4deg; scale: 1.035; }
-.burst-lines { position: absolute; top: 15%; left: 8%; width: 10%; fill: var(--ray); rotate: 2deg; }
+.burst-lines { position: absolute; top: 33%; left: 12%; width: 7%; fill: var(--ray); rotate: 8deg; }
 .about {
-  position: absolute; z-index: 2; display: flex; align-items: center; right: -8%; top: -2%;
+  position: absolute; z-index: 2; display: flex; align-items: center; right: -5%; top: -5%;
   background: var(--milk); font-size: clamp(15px, 1.28vw, 20px); font-weight: 900;
   line-height: 1.1; padding: 1em 1.28em; border-radius: 48% 52% 43% 57% / 53% 42% 58% 47%;
   rotate: 9deg; transition: rotate var(--fast) var(--bounce), scale var(--fast) var(--bounce);
@@ -255,22 +259,16 @@ a:hover .external { translate: .09em -.1em; }
 }
 .about:hover { rotate: 3deg; scale: 1.09; }
 .about .external { margin-left: .08em; }
-.flight { pointer-events: none; width: 32%; position: absolute; z-index: -1; left: 37.5%; top: -5.6%; transform: rotate(-11deg); }
-.air-trail { width: 100%; fill: none; stroke: var(--cloud); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 7 13; }
-.plane { width: 25%; position: absolute; right: 0; top: 1%; filter: drop-shadow(0 4px 0 #05566b21); }
 .sky-decor, .cloud-bank { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
 .cloud, .spark { position: absolute; }
 .cloud { fill: var(--cloud); filter: url(#deckle); }
 .cloud-west { width: min(14%, 250px); left: -4.5%; top: 26%; }
-.cloud-east { width: min(13%, 234px); right: -3.2%; top: 56%; }
-.cloud-small { width: min(5%, 96px); right: 49%; top: 70%; }
+.cloud-east { width: min(11%, 210px); right: -4%; top: 62%; }
+.cloud-small { width: min(4.3%, 66px); right: 50%; top: 71%; }
 .spark { width: clamp(18px, 2.5vw, 51px); fill: var(--ray); }
 .s1 { top: 52%; left: 7.3%; width: 1.4%; fill: var(--cloud); }
 .s2 { top: 19%; left: 14.3%; width: 1.8%; }
-.s3 { top: 39%; left: 51%; width: 2.15%; rotate: 8deg; fill: var(--cloud); }
-.s4 { top: 56%; right: 15%; width: 1.9%; }
-.s5 { top: 60%; right: 13.5%; width: 1%; fill: var(--cloud); }
-.s6 { top: 37%; right: 5.2%; width: 2.55%; rotate: 21deg; }
+.s6 { top: 57%; right: 9.2%; width: 1.8%; rotate: 21deg; }
 .cloud-bank { top: auto; height: min(12vw, 208px); bottom: -1px; }
 .cloud-bank > svg { position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; }
 .distant { fill: var(--haze); opacity: .65; }
@@ -282,7 +280,7 @@ a:hover .external { translate: .09em -.1em; }
 }
 .scroll-cue svg { width: 27px; rotate: 90deg; }
 .sound-word {
-  position: absolute; z-index: 2; top: 89%; left: 68%; rotate: -10deg;
+  position: absolute; z-index: 2; top: 88%; left: 66%; rotate: -10deg;
   width: 5em; text-align: center; pointer-events: none;
   font: 800 clamp(22px, 2.4vw, 38px)/1 var(--body);
   color: var(--ink); text-shadow: 0 3px var(--milk);
@@ -557,10 +555,9 @@ html:has(dialog[open]) { overflow: hidden; }
   .about { font-size: 14px; top: -7%; right: -5%; }
   .cloud-west { left: -7%; }
   .s1 { left: 4%; }
-  .s3 { left: 51%; }
-  .s6 { right: 3%; }
+  .s6 { right: 7%; }
   .cloud-small { top: 76%; width: 5%; right: 48%; }
-  .poke { left: 78%; top: 95%; font-size: 13px; }
+  .poke { left: 81%; top: 109%; font-size: 13px; }
   .projects-grid { column-gap: 3vw; }
   .section h3 { font-size: 18px; }
   .bonsai-link { width: 58px; }
@@ -578,7 +575,6 @@ html:has(dialog[open]) { overflow: hidden; }
   .hero { --spread: 86vw; padding-block: 118px 114px; }
   .hero-note { font-size: clamp(14px, 1.8vw, 15px); letter-spacing: .01em; }
   .socials { gap: 17px; font-size: 14px; }
-  .flight { left: 38%; top: -9%; }
   .projects-grid { grid-template-columns: repeat(2, 1fr); gap: 42px 6vw; }
   .project-card .card-description { max-width: 19em; }
   .random-toy { min-height: 43px; font-size: 14px; }
@@ -608,26 +604,18 @@ html:has(dialog[open]) { overflow: hidden; }
   .hero-note { font-size: clamp(13px, 3.82vw, 17px); line-height: 1.85; }
   .socials { font-size: clamp(13px, 3.8vw, 16px); margin-top: 1px; gap: 1.4em; }
   .socials a { gap: .32em; }
-  .hero-art { width: 80%; left: 1%; aspect-ratio: 1.22; }
-  .about { top: -6%; right: -10%; font-size: clamp(12.5px, 3.32vw, 15px); padding: .87em 1em; }
-  .flyer { left: 6%; width: 76%; }
-  .burst-lines { left: 14%; top: 11%; width: 11%; }
-  .poke { left: 80%; top: 90%; font-size: clamp(12px, 3.1vw, 14px); }
+  .hero-art { width: 88%; }
+  .about { top: -5%; right: -4%; font-size: clamp(12.5px, 3.32vw, 15px); padding: .87em 1em; }
+  .poke { left: 79%; top: 108%; font-size: clamp(12px, 3.1vw, 14px); }
   .poke svg { width: 1.95em; }
-  .flight { left: -18%; top: auto; bottom: 15%; width: 48%; rotate: -22deg; }
-  .flight .plane { width: 30%; top: -2%; }
-  .air-trail { stroke-width: 5; stroke-dasharray: 9 16; }
   .cloud { width: 25%; }
   .cloud-west { top: 18%; left: -12%; }
-  .cloud-east { top: 72%; right: -6%; }
+  .cloud-east { top: 75%; right: -13%; }
   .cloud-small { display: none; }
   .s1 { top: 32%; left: 3%; width: 2.8%; }
   .s2 { top: 19%; left: 18%; width: 4.2%; }
-  .s3 { left: auto; right: 6%; top: 21%; width: 5%; }
-  .s4 { top: 67%; right: 11%; width: 4.5%; }
-  .s5 { top: 70%; right: 17%; width: 2.2%; }
-  .s6 { top: 84%; left: 11%; width: 5.2%; }
-  .sound-word { top: 91%; left: 67%; font-size: clamp(18px, 5vw, 24px); }
+  .s6 { top: 70%; right: 13%; width: 4%; }
+  .sound-word { top: 90%; left: 62%; font-size: clamp(18px, 5vw, 24px); }
   .cloud-bank { height: clamp(74px, 19vw, 106px); width: 152%; left: -26%; }
   .scroll-cue { bottom: 10px; font-size: 11px; gap: 2px; }
   .scroll-cue svg { width: 21px; }
@@ -732,11 +720,19 @@ html:has(dialog[open]) { overflow: hidden; }
   0%, 100% { transform: translate(0, 1.1%) rotate(-1deg); }
   49% { transform: translate(1.2%, -2.3%) rotate(1.8deg); }
 }
-@keyframes puff {
-  0%, 46%, 100% { transform: none; }
-  15% { transform: scale(1.08, .88); }
-  73% { transform: scale(1.05, .91); }
-  88% { transform: scale(.98, 1.04); }
+@keyframes star-pop {
+  0%, 100% { transform: none; fill: var(--cloud); }
+  34% { transform: rotate(27deg) scale(1.38); fill: var(--ray); }
+  68% { transform: rotate(-9deg) scale(.85); }
+}
+@keyframes lift-book {
+  0%, 100% { transform: translateY(2%) rotate(-1deg); }
+  48% { transform: translateY(-4%) rotate(3deg); }
+}
+@keyframes book-hop {
+  0%, 100% { transform: none; }
+  35% { transform: translateY(-11%) rotate(-7deg); }
+  70% { transform: translateY(3%) rotate(2deg); }
 }
 @keyframes waft {
   from { transform: translateX(-8%); }
@@ -751,7 +747,7 @@ html:has(dialog[open]) { overflow: hidden; }
   0%, 100% { transform: translate(-3%, 1%) rotate(-2deg); }
   50% { transform: translate(5%, -6%) rotate(5deg); }
 }
-@keyframes tracing { to { stroke-dashoffset: -100; } }
+@keyframes tracing { to { stroke-dashoffset: -108; } }
 @keyframes nudge {
   0%, 66%, 100% { translate: 0 0; }
   83% { translate: 0 5px; }
@@ -759,17 +755,21 @@ html:has(dialog[open]) { overflow: hidden; }
 @keyframes leap {
   0% { transform: none; }
   15% { transform: translate(-1%, 5%) rotate(5deg); }
-  46% { transform: translate(-5%, -15%) rotate(-12deg); }
+  46% { transform: translate(4%, -9%) rotate(8deg); }
   73% { transform: translate(1%, 2.7%) rotate(3deg); }
   88% { transform: translate(0, -2%) rotate(-1deg); }
   100% { transform: none; }
 }
 @keyframes dash-plane {
-  0% { transform: none; opacity: 1; }
-  32% { transform: translate(115%, -100%) rotate(-8deg); opacity: 0; }
-  35% { transform: translate(-170%, 37%) rotate(32deg); opacity: 0; }
-  64% { transform: translate(-73%, 20%) rotate(12deg); opacity: 1; }
-  100% { transform: none; opacity: 1; }
+  0% { transform: rotate(-9deg); }
+  22% { transform: translate(108%, -100%) rotate(-15deg); opacity: 0; }
+  23% { transform: translate(-334%, 287%) rotate(54deg) scale(.21); opacity: 0; }
+  32% { transform: translate(-273%, 279%) rotate(42deg) scale(.39); opacity: 1; }
+  47% { transform: translate(-181%, 287%) rotate(17deg) scale(.53); }
+  62% { transform: translate(-84%, 240%) rotate(-7deg) scale(.72); }
+  77% { transform: translate(-9%, 118%) rotate(-29deg) scale(.89); }
+  92% { transform: translate(4%, -4%) rotate(-19deg); }
+  100% { transform: rotate(-9deg); }
 }
 @keyframes scatter {
   0% { transform: translate(0,0) rotate(0deg) scale(.4); opacity: 0; }
@@ -809,10 +809,9 @@ html:has(dialog[open]) { overflow: hidden; }
 .letter:nth-child(5) { --start: .26s; }
 [data-motion="on"] .letter:nth-child(n) { animation-delay: var(--start, 0s); }
 .bob, .return img { animation: float 4.4s ease-in-out infinite; }
-.sky-decor, .hero-art, .flight { transition: translate 1.05s var(--ease); }
+.sky-decor, .hero-art { transition: translate 1.05s var(--ease); }
 .sky-decor { translate: calc(-15px * var(--px, 0)) calc(-10px * var(--py, 0)); }
 .hero-art { translate: calc(19px * var(--px, 0)) calc(14px * var(--py, 0)); }
-.flight { translate: calc(30px * var(--px, 0)) calc(18px * var(--py, 0)); }
 .cloud { animation: waft 12s ease-in-out infinite alternate; }
 .cloud-east { animation-duration: 9s; animation-delay: -7s; }
 .cloud-small { animation-duration: 8s; animation-delay: -4s; }
@@ -820,11 +819,13 @@ html:has(dialog[open]) { overflow: hidden; }
 .spark:nth-child(2n) { animation-delay: -1.5s; }
 .spark:nth-child(3n) { animation-delay: -2.75s; }
 .plane { animation: drift 5.2s ease-in-out infinite; }
-.air-trail path { animation: tracing 12s linear infinite; }
+.star-lines { animation: tracing 14s linear infinite; }
+.star-book { animation: lift-book 5s ease-in-out infinite; }
 .scroll-cue svg { animation: nudge 2s ease-in-out infinite; }
 .flying .flyer { animation: leap 1.25s var(--ease); }
-.flying .cloud-seat { animation: puff 1.25s var(--ease); }
-.flying .plane { animation: dash-plane 1.32s var(--ease); }
+.flying .guide-stars use { animation: star-pop .55s var(--ease) calc(.135s * var(--step) + .18s) both; }
+.flying .star-book { animation: book-hop .62s var(--ease); }
+.flying .plane { rotate: 0deg; animation: dash-plane 1.7s linear both; }
 .flying .sound-word { animation: speak 1.85s ease-out both; }
 .stardust {
   position: absolute; pointer-events: none; z-index: 0; left: 44%; top: 42%;
@@ -853,7 +854,7 @@ html:has(dialog[open]) { overflow: hidden; }
 [data-motion="off"] *, [data-motion="off"] *::before, [data-motion="off"] *::after {
   animation: none !important; transition: none !important; scroll-behavior: auto !important;
 }
-[data-motion="off"] :is(.sky-decor,.hero-art,.flight) { translate: none; }
+[data-motion="off"] :is(.sky-decor,.hero-art) { translate: none; }
 @media (prefers-reduced-motion: reduce) {
   :root:not([data-motion="on"]) { scroll-behavior: auto; }
   :root:not([data-motion="on"]) * { animation: none !important; transition: none !important; }
