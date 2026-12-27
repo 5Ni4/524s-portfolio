@@ -20,7 +20,6 @@ const output = path.join(project, "assets", "sky", "portfolio.png");
       .hero { --spread: 87vw; height: 630px; padding: 0 0 32px; display: grid; align-items: center; }
       .hero-copy { margin-top: -8px; }
       .hero-art { scale: 1.12; }
-      .flight-shadow { top: 93%; width: 32%; left: 34%; opacity: .8; }
       .eyebrow { font-size: 32px; }
       .logo-title { width: 108%; margin: 10px 0 0 -3%; }
       .flight { width: 31%; left: 35%; top: -6%; }
@@ -29,9 +28,9 @@ const output = path.join(project, "assets", "sky", "portfolio.png");
       .cloud-small { width: 9%; right: 49%; top: 74%; }
       .s1 { left: 6%; top: 70%; }
       .s2 { left: 18%; top: 16%; }
-      .s3 { top: 42%; left: 54%; }
-      .s4 { right: 13%; top: 70%; }
-      .s5 { right: 11.4%; top: 74%; }
+      .s3 { top: 42%; left: 52.6%; }
+      .s4 { right: 8%; top: 72%; }
+      .s5 { right: 6.2%; top: 76%; }
       .s6 { right: 9%; top: 20%; }
     ` });
     await page.evaluate(async () => {

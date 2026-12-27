@@ -37,6 +37,10 @@ async function check(browser, width, height, engine) {
     }
     const share = await find('meta[property="og:image"]').getAttribute("content");
     assert.equal(share, await find('meta[name="twitter:image"]').getAttribute("content"));
+    const coverAlt = await find('meta[property="og:image:alt"]').getAttribute("content");
+    assert.equal(coverAlt, await find('meta[name="twitter:image:alt"]').getAttribute("content"));
+    assert(coverAlt.includes(await find(".flyer img").getAttribute("alt")));
+    assert.equal(await find(".flyer .cloud-seat").count(), 1);
     assert.equal(share, new URL("assets/sky/portfolio.png", await find('link[rel="canonical"]').getAttribute("href")).href);
     assert.deepEqual(await page.evaluate(async url => {
       const image = new Image();
@@ -45,6 +49,12 @@ async function check(browser, width, height, engine) {
       return [image.naturalWidth, image.naturalHeight];
     }, share), [1200, 630]);
     assert.equal(await find(".book-cover").count(), 3);
+    const earlyWork = find("#student-days");
+    assert.match(await earlyWork.ariaSnapshot(), /^- group "学生の頃":/);
+    assert.deepEqual(await earlyWork.locator("h3").allTextContents(), ["クリアファイル", "ねこふぃっしゅ"]);
+    assert.deepEqual(await earlyWork.locator("figcaption").allTextContents(), ["2014", "2015", "2016"]);
+    assert.equal(await earlyWork.locator(".compact-hobby-link").getAttribute("href"),
+      "https://store.line.me/stickershop/product/33149529/ja");
     assert.equal(await find(".clear-file-flip").count(), 3);
     assert.equal(await find(".site-nav a").count(), 4);
     assert.equal(await find('a[target="_blank"]:not([rel~="noreferrer"])').count(), 0);
@@ -156,6 +166,12 @@ async function layout(browser, engine) {
           avoid(".random-toy", ".toys .section-heading svg:last-child");
           avoid(".site-header", ".eyebrow");
           avoid(".about", ".socials");
+          avoid(".socials a:last-child", ".cloud-small");
+          const hint = box(".poke");
+          if (hint.right > innerWidth || hint.left < 0) errors.push("clipped 524 hint");
+          const description = document.querySelector("#student-days .card-description");
+          const lines = Math.round(description.offsetHeight / parseFloat(getComputedStyle(description).lineHeight));
+          if (lines !== 2) errors.push("student work description wraps to " + lines + " lines");
           if (document.documentElement.scrollWidth > innerWidth) errors.push("horizontal overflow");
           const grid = document.querySelector("#instagram-posts");
           if (innerWidth > 540 && grid.scrollWidth > grid.clientWidth + 2) errors.push("hidden photo");

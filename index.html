@@ -15,17 +15,17 @@
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="R-524のポートフォリオ。紙飛行機と黄色い524が雲の上を飛んでいる。">
+    <meta property="og:image:alt" content="R-524のポートフォリオ。雲にちょこんと乗った黄色い524のそばを紙飛行機が飛んでいる。">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@524_party">
     <meta name="twitter:image" content="https://portfolio.r524.workers.dev/assets/sky/portfolio.png">
-    <meta name="twitter:image:alt" content="R-524のポートフォリオ。紙飛行機と黄色い524が雲の上を飛んでいる。">
+    <meta name="twitter:image:alt" content="R-524のポートフォリオ。雲にちょこんと乗った黄色い524のそばを紙飛行機が飛んでいる。">
     <link rel="canonical" href="https://portfolio.r524.workers.dev/">
     <link rel="icon" href="assets/sky/hop.webp" type="image/webp">
     <link rel="preload" href="assets/fonts/fredoka-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/rounded-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/nazo-sounds.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=sky-2">
+    <link rel="stylesheet" href="styles.css?v=sky-3">
     <script src="design-toggle.js?v=sky-1"></script>
     <script src="portfolio.js?v=sky-2" defer></script>
     <script src="instagram-gallery.js?v=sky-1" defer></script>
@@ -158,13 +158,17 @@
             </div>
           </div>
           <div class="hero-art">
-            <span class="flight-shadow" aria-hidden="true"></span>
-            <button type="button" class="flyer" aria-label="つついてみて。524を飛ばす">
+            <button type="button" class="flyer" aria-label="つついてみて。雲に乗った524を飛ばす">
               <span class="poke" aria-hidden="true">
                 <svg viewBox="0 0 56 40"><path d="M52 35Q25 38 8 7M5 21 7 5 23 9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/></svg>
                 つついてみて
               </span>
-              <span class="bob"><img src="assets/sky/hop.webp" width="1254" height="1254" alt="空を跳ぶ524" fetchpriority="high"></span>
+              <span class="bob">
+                <svg class="cloud-seat" viewBox="0 0 400 120" aria-hidden="true">
+                  <path fill="var(--cloud)" d="M12 81C4 57 29 40 64 44C62 24 87 9 111 20C139 7 244 18 279 25C303 11 333 23 335 47C374 37 395 64 382 84C362 114 307 103 283 100C258 117 189 117 164 105C117 115 92 108 78 98C49 105 19 100 12 81Z"/>
+                </svg>
+                <img src="assets/sky/cloud-ride.webp" width="1254" height="1254" alt="雲にちょこんと乗った黄色い524" fetchpriority="high">
+              </span>
             </button>
             <svg class="burst-lines" viewBox="0 0 54 62" aria-hidden="true"><use href="#rays"/></svg>
             <a class="about" href="https://524-open-character-project.pages.dev/" target="_blank" rel="noreferrer">
@@ -309,12 +313,12 @@
           </a>
         </div>
         <a class="shop-all" href="https://5ni4.github.io/524-line-stickers/" target="_blank" rel="noreferrer">ぜんぶみる<svg class="external" aria-hidden="true"><use href="#out"/></svg></a>
-        <div class="shop-extras" role="group" aria-label="SHOPのおまけ">
-          <p class="shop-extras-label">おまけ</p>
+        <div class="shop-extras" id="student-days" role="group" aria-labelledby="student-days-title">
+          <p class="shop-extras-label" id="student-days-title">学生の頃</p>
           <article class="hobby-clear-file-card" aria-labelledby="clear-file-title">
             <div class="card-content">
               <h3 id="clear-file-title">クリアファイル</h3>
-              <p class="card-description">2014〜2016年の文化祭で制作。<wbr>タップすると裏面も見られます。</p>
+              <p class="card-description">2014〜2016年の文化祭でつくりました。<br>タップすると裏面も見られます。</p>
             </div>
             <div class="clear-file-gallery" role="group" aria-label="文化祭のクリアファイルの一覧">
               <figure class="clear-file-flip-item" data-reveal>

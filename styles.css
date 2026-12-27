@@ -221,29 +221,26 @@ a:hover .external { translate: .09em -.1em; }
   touch-action: manipulation;
 }
 .poke {
-  position: absolute; top: 73.5%; left: 82%; rotate: -9deg;
+  position: absolute; top: 91%; left: 86%; rotate: -9deg;
   display: flex; align-items: flex-end; gap: 5px; white-space: nowrap;
   padding-block: 8px; margin-block: -8px;
   font: 700 clamp(14px, 1.15vw, 18px)/1.7 var(--body); letter-spacing: .05em;
 }
 .poke svg { width: 2.45em; flex: none; translate: 0 -.38em; }
 .hero-art:has(.sound-word:not(:empty)) .poke { visibility: hidden; }
-.bob { display: block; position: absolute; inset: 0; }
+.bob { display: block; position: absolute; inset: 0; pointer-events: none; }
+.cloud-seat {
+  position: absolute; width: 107%; max-width: none; left: -3.5%; top: 60%;
+  filter: url(#deckle) drop-shadow(0 5px 0 #14758c30);
+  transform-origin: 50% 56%;
+}
 .flyer img {
-  width: 143%; max-width: none; position: absolute;
-  left: -24%; top: -3%;
-  /* Leave the original air around the silhouette. Only the cast shadow is on a separate layer. */
-  clip-path: inset(0 0 27% 0);
-  pointer-events: none;
+  width: 136%; max-width: none; position: absolute;
+  left: -18%; top: -19%;
   transition: scale .44s var(--bounce), rotate .48s var(--bounce);
-  transform-origin: 50% 36%;
+  transform-origin: 50% 74%;
 }
-.flyer:is(:hover,:focus-visible) img { rotate: 5deg; scale: 1.04; }
-.flight-shadow {
-  position: absolute; width: 39%; height: 5.8%; background: #11677c4a;
-  left: 29%; top: 100%; border-radius: 63% 51% 62% 46% / 51% 63% 39% 61%;
-  transform: rotate(-2deg);
-}
+.flyer:is(:hover,:focus-visible) img { rotate: -4deg; scale: 1.035; }
 .burst-lines { position: absolute; top: 15%; left: 8%; width: 10%; fill: var(--ray); rotate: 2deg; }
 .about {
   position: absolute; z-index: 2; display: flex; align-items: center; right: -8%; top: -2%;
@@ -266,13 +263,13 @@ a:hover .external { translate: .09em -.1em; }
 .cloud { fill: var(--cloud); filter: url(#deckle); }
 .cloud-west { width: min(14%, 250px); left: -4.5%; top: 26%; }
 .cloud-east { width: min(13%, 234px); right: -3.2%; top: 56%; }
-.cloud-small { width: min(6%, 118px); right: 44%; top: 69%; }
+.cloud-small { width: min(5%, 96px); right: 49%; top: 70%; }
 .spark { width: clamp(18px, 2.5vw, 51px); fill: var(--ray); }
 .s1 { top: 52%; left: 7.3%; width: 1.4%; fill: var(--cloud); }
 .s2 { top: 19%; left: 14.3%; width: 1.8%; }
 .s3 { top: 39%; left: 51%; width: 2.15%; rotate: 8deg; fill: var(--cloud); }
-.s4 { top: 60%; right: 16%; width: 1.9%; }
-.s5 { top: 64%; right: 14.4%; width: 1%; fill: var(--cloud); }
+.s4 { top: 56%; right: 15%; width: 1.9%; }
+.s5 { top: 60%; right: 13.5%; width: 1%; fill: var(--cloud); }
 .s6 { top: 37%; right: 5.2%; width: 2.55%; rotate: 21deg; }
 .cloud-bank { top: auto; height: min(12vw, 208px); bottom: -1px; }
 .cloud-bank > svg { position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; }
@@ -285,7 +282,7 @@ a:hover .external { translate: .09em -.1em; }
 }
 .scroll-cue svg { width: 27px; rotate: 90deg; }
 .sound-word {
-  position: absolute; z-index: 2; top: 78%; left: 63%; rotate: -10deg;
+  position: absolute; z-index: 2; top: 89%; left: 68%; rotate: -10deg;
   width: 5em; text-align: center; pointer-events: none;
   font: 800 clamp(22px, 2.4vw, 38px)/1 var(--body);
   color: var(--ink); text-shadow: 0 3px var(--milk);
@@ -561,7 +558,8 @@ html:has(dialog[open]) { overflow: hidden; }
   .s1 { left: 4%; }
   .s3 { left: 51%; }
   .s6 { right: 3%; }
-  .cloud-small { width: 6%; }
+  .cloud-small { top: 76%; width: 5%; right: 48%; }
+  .poke { left: 78%; top: 95%; font-size: 13px; }
   .projects-grid { column-gap: 3vw; }
   .section h3 { font-size: 18px; }
   .bonsai-link { width: 58px; }
@@ -612,11 +610,10 @@ html:has(dialog[open]) { overflow: hidden; }
   .hero-art { width: 80%; left: 1%; aspect-ratio: 1.22; }
   .about { top: -6%; right: -10%; font-size: clamp(12.5px, 3.32vw, 15px); padding: .87em 1em; }
   .flyer { left: 6%; width: 76%; }
-  .flight-shadow { left: 27%; top: 99%; }
-  .burst-lines { left: 4%; top: 7%; width: 12%; }
-  .poke { left: 75%; top: 74.5%; font-size: clamp(12px, 3.1vw, 14px); }
+  .burst-lines { left: 14%; top: 11%; width: 11%; }
+  .poke { left: 80%; top: 90%; font-size: clamp(12px, 3.1vw, 14px); }
   .poke svg { width: 1.95em; }
-  .flight { left: -16%; top: auto; bottom: 12.5%; width: 48%; rotate: -22deg; }
+  .flight { left: -18%; top: auto; bottom: 15%; width: 48%; rotate: -22deg; }
   .flight .plane { width: 30%; top: -2%; }
   .air-trail { stroke-width: 5; stroke-dasharray: 9 16; }
   .cloud { width: 25%; }
@@ -628,8 +625,8 @@ html:has(dialog[open]) { overflow: hidden; }
   .s3 { left: auto; right: 6%; top: 21%; width: 5%; }
   .s4 { top: 67%; right: 11%; width: 4.5%; }
   .s5 { top: 70%; right: 17%; width: 2.2%; }
-  .s6 { top: 81%; left: 14%; width: 5.2%; }
-  .sound-word { top: 79%; left: 58%; font-size: clamp(18px, 5vw, 24px); }
+  .s6 { top: 84%; left: 11%; width: 5.2%; }
+  .sound-word { top: 91%; left: 67%; font-size: clamp(18px, 5vw, 24px); }
   .cloud-bank { height: clamp(74px, 19vw, 106px); width: 152%; left: -26%; }
   .scroll-cue { bottom: 10px; font-size: 11px; gap: 2px; }
   .scroll-cue svg { width: 21px; }
@@ -735,9 +732,11 @@ html:has(dialog[open]) { overflow: hidden; }
   0%, 100% { transform: translate(0, 1.1%) rotate(-1deg); }
   49% { transform: translate(1.2%, -2.3%) rotate(1.8deg); }
 }
-@keyframes shade {
-  0%, 100% { transform: scaleX(1.02); opacity: .9; }
-  49% { transform: scaleX(.85); opacity: .68; }
+@keyframes puff {
+  0%, 46%, 100% { transform: none; }
+  15% { transform: scale(1.08, .88); }
+  73% { transform: scale(1.05, .91); }
+  88% { transform: scale(.98, 1.04); }
 }
 @keyframes waft {
   from { transform: translateX(-8%); }
@@ -759,10 +758,10 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 @keyframes leap {
   0% { transform: none; }
-  15% { transform: translate(-4%, 7%) rotate(-8deg); }
-  46% { transform: translate(13%, -15%) rotate(14deg); }
-  73% { transform: translate(0%, 2.7%) rotate(-3deg); }
-  88% { transform: translate(1%, -2%) rotate(1deg); }
+  15% { transform: translate(-1%, 5%) rotate(5deg); }
+  46% { transform: translate(-5%, -15%) rotate(-12deg); }
+  73% { transform: translate(1%, 2.7%) rotate(3deg); }
+  88% { transform: translate(0, -2%) rotate(-1deg); }
   100% { transform: none; }
 }
 @keyframes dash-plane {
@@ -810,7 +809,6 @@ html:has(dialog[open]) { overflow: hidden; }
 .letter:nth-child(5) { --start: .26s; }
 [data-motion="on"] .letter:nth-child(n) { animation-delay: var(--start, 0s); }
 .bob, .return img { animation: float 4.4s ease-in-out infinite; }
-.flight-shadow { animation: shade 4.4s ease-in-out infinite; }
 .sky-decor, .hero-art, .flight { transition: translate 1.05s var(--ease); }
 .sky-decor { translate: calc(-15px * var(--px, 0)) calc(-10px * var(--py, 0)); }
 .hero-art { translate: calc(19px * var(--px, 0)) calc(14px * var(--py, 0)); }
@@ -825,6 +823,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .air-trail path { animation: tracing 12s linear infinite; }
 .scroll-cue svg { animation: nudge 2s ease-in-out infinite; }
 .flying .flyer { animation: leap 1.25s var(--ease); }
+.flying .cloud-seat { animation: puff 1.25s var(--ease); }
 .flying .plane { animation: dash-plane 1.32s var(--ease); }
 .flying .sound-word { animation: speak 1.85s ease-out both; }
 .stardust {
