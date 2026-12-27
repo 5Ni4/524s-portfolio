@@ -24,6 +24,12 @@
   font-weight: 800 900;
 }
 @font-face {
+  font-family: "Activity M+";
+  src: url("assets/fonts/activity-ExtraBold.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 800;
+}
+@font-face {
   font-family: "524 Nazo";
   src: url("assets/fonts/nazo-sounds.woff2") format("woff2");
   font-display: swap;
@@ -479,6 +485,16 @@ html:has(dialog[open]) { overflow: hidden; }
 .outputs-links { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; }
 .outputs-links .shop-all { background: var(--page); border-radius: 50px; }
 .outputs-links .shop-all:hover { background: var(--sun); }
+.activity-link {
+  display: inline-flex; align-items: center; gap: .45em;
+  min-height: 44px; margin-top: clamp(18px, 2vw, 28px);
+  font: 800 clamp(15px, 1.16vw, 17px)/1.55 "Activity M+", var(--body);
+  letter-spacing: .04em; color: var(--teal);
+}
+.activity-link span { border-bottom: 1px dashed currentColor; }
+.activity-link svg { width: 1.24em; height: 1.24em; transition: translate var(--fast) var(--bounce); }
+.activity-link:is(:hover,:focus-visible) span { background: linear-gradient(transparent 66%, var(--sun) 0); border-color: transparent; }
+.activity-link:is(:hover,:focus-visible) svg { translate: 4px 0; }
 
 
 /* Three prints pinned with tape. */

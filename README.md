@@ -2,7 +2,7 @@
 
 [ポートフォリオ](https://portfolio.r524.workers.dev/) · [@524_party](https://x.com/524_party) · [デザインシステム](DESIGN.md)
 
-HTML、CSS、JavaScript の静的サイト。ビルドにパッケージのインストールは不要です。
+HTML、CSS、JavaScript の静的サイト。ビルドには Node.js を使い、追加パッケージは不要です。
 
 ## TOYS
 
@@ -17,6 +17,14 @@ HTML、CSS、JavaScript の静的サイト。ビルドにパッケージのイ�
 - [英字がええ字](https://524-moji-maker.pages.dev/)
 
 `index.html` の `.projects-grid` にある `.project-card` が「おまかせ」の抽選対象です。作品の追加はここだけで反映されます。ダウンロードする項目には `.zip` を付けます。
+
+## 活動の記録
+
+OUTPUTS の「活動の記録を見る」から [活動の記録](https://portfolio.r524.workers.dev/activity/) を開けます。特定の月を紹介するときは [2026年7月の例](https://portfolio.r524.workers.dev/activity/#calendar-2026-07) のように月を選んだ後の URL を使います。
+
+- [activity/events.json](activity/events.json) に日付（YYYY-MM-DD）、イベント名、カテゴリの3項目を1件ずつ追加します。複数の役割は「・」で区切ります。同じ日の別イベントも個別に書けます。
+- ビルド時に年ごとの一覧を作り、ブラウザーでそのデータからカレンダーを表示します。日付のない月は自動的に飛ばします。
+- 月に合わせた挿絵があるときは `activity/art/YYYY-MM.webp` を追加します。画像がない月は一覧の挿絵を使います。
 
 ## ローカルでの確認
 
@@ -35,6 +43,7 @@ Playwright がある環境で次のコマンドを実行します。テスト用
 npm install --no-save --no-package-lock playwright@1.65.1
 npx playwright install chromium webkit firefox
 node tests/portfolio.cjs http://127.0.0.1:4174/
+node tests/activity.cjs http://127.0.0.1:4174/
 ```
 
 URLを差し替えると確認版と本番も試験できます。対象を限定する場合は `BROWSERS=chromium` などを指定します。

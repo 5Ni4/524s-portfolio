@@ -8,6 +8,7 @@ trap 'rm -rf "$next"' EXIT HUP INT TERM
 cp index.html styles.css cursor-dots.js design-toggle.js instagram-gallery.js \
   portfolio.js speakerdeck-carousel.js "$next/"
 cp -R assets LICENSES "$next/"
+node scripts/build-activity.cjs "$next/activity"
 if [ -e dist ]; then
   backup=$(mktemp -d ./dist.old.XXXXXX)
   mv dist "$backup/"
