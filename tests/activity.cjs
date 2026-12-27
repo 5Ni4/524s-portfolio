@@ -7,6 +7,7 @@ const events = require("../activity/events.json")
   }))
   .sort((a, b) => b.date.localeCompare(a.date));
 const talks = events.filter(e => e.slides);
+const filters = ["登壇", "運営", "参加", "会場", "出展", "執筆"];
 const months = [...new Set(events.map(row => row.date.slice(0, 7)))];
 const base = process.argv[2] || "http://127.0.0.1:4174/";
 const url = new URL("activity/", base).href;
@@ -86,6 +87,7 @@ async function check(browser, width, engine) {
     assert.equal(await page.locator("#archive").isVisible(), true);
     if (mobile) assert.equal(await page.getAttribute("html", "data-design"), "simple");
     assert.deepEqual(await rows("#archive li"), events);
+    assert.deepEqual(await page.locator("[data-category]").allTextContents(), ["すべて", ...filters]);
     const targets = new Set(events.flatMap(e => [e.url, e.slides]).filter(Boolean).map(u => u.split("#")[0]));
     await page.context().route(u => targets.has(u.href.split("#")[0]), route =>
       route.fulfill({status: 200, contentType: "text/html", body: "<title>Link check</title>"}));
@@ -212,7 +214,7 @@ async function check(browser, width, engine) {
     await verifyFilter("2025", "登壇");
     await page.goForward();
     await verifyFilter("2025");
-    for (const role of new Set(events.flatMap(e => e.category.split("・")))) {
+    for (const role of filters) {
       await selectRole(role);
       const year = await page.getAttribute("nav [aria-current]", "data-year");
       await verifyFilter(year, role);

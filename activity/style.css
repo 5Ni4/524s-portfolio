@@ -141,18 +141,12 @@ td.single{position:relative}
   #reset-day{min-height:44px;font-size:13px;color:var(--teal);text-decoration:underline;text-underline-offset:4px}
   #month-items li{scroll-margin-bottom:14px}
 }
-@media(max-width:690px){
+@media(max-width:580px){
   html{scroll-padding-top:150px}
-  .categories{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+  .categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
   .categories button{min-width:0;min-height:33px;padding:0 3px}
   #result-count{justify-self:center;margin:0}
   .toolbar{padding-bottom:11px}
-}
-@media(max-height:520px){
-  html{scroll-padding-top:8px}
-  .toolbar{position:static}
-}
-@media(max-width:580px){
   body{font-size:15px}
   .record{grid-template-columns:48px minmax(0,1fr);gap:1px 12px;padding:11px 22px 11px 0}
   li time{font-size:14px}
@@ -171,6 +165,10 @@ td.single{position:relative}
   .switch svg{display:none}
   .toolbar{padding-top:1px;row-gap:5px}
   .months button{font-size:12px}
+}
+@media(max-height:520px){
+  html{scroll-padding-top:8px}
+  .toolbar{position:static}
 }
 @media(max-width:385px){
   nav span{display:none}

@@ -15,8 +15,10 @@
     row, date:row.querySelector('time').dateTime,
     roles:row.querySelector('.role').textContent.split('・'),
   }));
-  const available=new Set(records.flatMap(record=>record.roles));
-  const preferred=['登壇','運営','参加','会場','企画','司会','出展','執筆'];
+  // Keep these roles on the individual records, outside the shared filters.
+  const detailOnly=new Set(['企画','司会']);
+  const available=new Set(records.flatMap(record=>record.roles).filter(role=>!detailOnly.has(role)));
+  const preferred=['登壇','運営','参加','会場','出展','執筆'];
   const categories=[...new Set([...preferred,...available])].filter(role=>available.has(role));
   const count=one('#result-count'), byDate=new Map();
   let dates=[], months=[], selectedRoles=[], lastURL='';
