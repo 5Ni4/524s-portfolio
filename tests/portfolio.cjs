@@ -53,6 +53,9 @@ async function check(browser, width, height, engine) {
     assert.match(await earlyWork.ariaSnapshot(), /^- group "学生の頃":/);
     assert.deepEqual(await earlyWork.locator("h3").allTextContents(), ["クリアファイル", "ねこふぃっしゅ"]);
     assert.deepEqual(await earlyWork.locator("figcaption").allTextContents(), ["2014", "2015", "2016"]);
+    const neko = earlyWork.locator(".shop-nekofish");
+    assert.match(await neko.locator(".card-description").innerText(), /大きな魚の背に、猫がちょこん。\s*中3のころ、落書きから生まれました。/);
+    assert.equal(await neko.locator("img").getAttribute("src"), "assets/nekofish.png");
     assert.equal(await earlyWork.locator(".compact-hobby-link").getAttribute("href"),
       "https://store.line.me/stickershop/product/33149529/ja");
     assert.equal(await find(".clear-file-flip").count(), 3);
@@ -169,9 +172,10 @@ async function layout(browser, engine) {
           avoid(".socials a:last-child", ".cloud-small");
           const hint = box(".poke");
           if (hint.right > innerWidth || hint.left < 0) errors.push("clipped 524 hint");
-          const description = document.querySelector("#student-days .card-description");
-          const lines = Math.round(description.offsetHeight / parseFloat(getComputedStyle(description).lineHeight));
-          if (lines !== 2) errors.push("student work description wraps to " + lines + " lines");
+          for (const description of document.querySelectorAll("#student-days .card-description")) {
+            const lines = Math.round(description.offsetHeight / parseFloat(getComputedStyle(description).lineHeight));
+            if (lines !== 2) errors.push(description.closest("article").className + " wraps to " + lines + " lines");
+          }
           if (document.documentElement.scrollWidth > innerWidth) errors.push("horizontal overflow");
           const grid = document.querySelector("#instagram-posts");
           if (innerWidth > 540 && grid.scrollWidth > grid.clientWidth + 2) errors.push("hidden photo");

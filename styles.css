@@ -13,13 +13,13 @@
 }
 @font-face {
   font-family: "Rounded M+";
-  src: url("assets/fonts/rounded-Bold.woff2") format("woff2");
+  src: url("assets/fonts/rounded-Bold.woff2?v=2") format("woff2");
   font-display: swap;
   font-weight: 700;
 }
 @font-face {
   font-family: "Rounded M+";
-  src: url("assets/fonts/rounded-ExtraBold.woff2") format("woff2");
+  src: url("assets/fonts/rounded-ExtraBold.woff2?v=2") format("woff2");
   font-display: swap;
   font-weight: 800 900;
 }
@@ -448,8 +448,10 @@ html:has(dialog[open]) { overflow: hidden; }
 .clear-file-flip-back, .is-flipped .clear-file-flip-inner { transform: rotateY(180deg); }
 .clear-file-flip-face img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(2px 6px 0 #0f627525); }
 .clear-file-gallery figcaption { margin-top: 20px; font: 900 1rem/1.2 var(--latin); letter-spacing: .09em; }
-.shop-nekofish { display: flex; gap: 24px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 46px; }
-.compact-hobby-link { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .36em; }
+.shop-nekofish { margin-top: 54px; }
+.shop-nekofish img { width: clamp(116px, 12vw, 148px); margin: 0 auto -1em; }
+.shop-nekofish .card-description { margin-top: 0; }
+.compact-hobby-link { display: inline-block; margin-top: .4em; padding-block: .55em; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .36em; }
 .compact-hobby-link:hover { color: var(--teal); }
 
 /* Three paper covers. */
@@ -645,8 +647,8 @@ html:has(dialog[open]) { overflow: hidden; }
   .clear-file-gallery { margin: 32px auto 16px; }
   .clear-file-flip-item { width: 26%; }
   .clear-file-gallery figcaption { font-size: 14px; }
-  .shop-nekofish { flex-direction: column; gap: 6px; margin-top: 32px; }
-  .compact-hobby-link { font-size: 15px; padding-block: .55em; }
+  .shop-nekofish { margin-top: 36px; }
+  .compact-hobby-link { font-size: 15px; }
   .book-scatter { width: min(86%, 500px); grid-template-columns: 1fr; gap: 30px; margin-bottom: 32px; }
   .book-cover { display: grid; grid-template-columns: 41% 1fr; gap: 5.5%; align-items: center; }
   .book-cover--zenn .book-journal { font-size: clamp(22px, 5.5vw, 30px); }
