@@ -45,6 +45,35 @@ async function check(browser, width, engine) {
     await page.selectOption("#month", month);
     await page.waitForFunction(m => document.querySelector("#days td[data-date]")?.dataset.date.startsWith(m), month);
   };
+  const selectRole = async role => {
+    const button = page.locator(`[data-category="${role}"]`);
+    if (mobile) await button.tap();
+    else await button.click();
+  };
+  const verifyFilter = async (period, ...roles) => {
+    const calendar = period.length === 7;
+    const matching = events.filter(e => !roles.length || roles.some(r => e.category.split("・").includes(r)));
+    const expected = matching.filter(e => e.date.startsWith(period));
+    assert(expected.length);
+    assert.deepEqual(await page.locator("[data-category][aria-pressed=true]").allTextContents(), roles.length ? roles : ["すべて"]);
+    assert.deepEqual(new URL(page.url()).searchParams.getAll("role"), roles);
+    assert.equal(await page.locator("#result-count b").innerText(), String(expected.length));
+    assert.equal(await page.getAttribute("nav [aria-current]", "data-year"), period.slice(0, 4));
+    assert.deepEqual(await page.locator("nav a[href]").evaluateAll(as => as.map(a => a.dataset.year)),
+      [...new Set(matching.map(e => e.date.slice(0, 4)))]);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+    if (calendar) {
+      expected.sort((a, b) => a.date.localeCompare(b.date));
+      assert.deepEqual(await page.locator("#month option").evaluateAll(os => os.map(o => o.value)),
+        [...new Set(matching.map(e => e.date.slice(0, 7)))]);
+      assert.deepEqual(await page.locator("#days td.marked").evaluateAll(cs => cs.map(c => c.dataset.date)),
+        [...new Set(expected.map(e => e.date))]);
+      assert.deepEqual(await page.locator("#days .name").allTextContents(), expected.map(e => e.event));
+      assert.deepEqual(await rows("#month-items li"), expected);
+    } else {
+      assert.deepEqual(await rows("#archive li:visible"), expected);
+    }
+  };
   try {
     await page.goto(new URL("#speakerdeck", base).href);
     const link = page.getByRole("link", {name: "活動の記録を見る", exact: true});
@@ -159,6 +188,36 @@ async function check(browser, width, engine) {
     await page.waitForURL(url + "#calendar-2026-07");
     await page.reload();
     await page.waitForSelector("#days td[data-date='2026-07-13']");
+    if (mobile) await page.tap('.day-pick[data-date="2026-07-31"]');
+    await selectRole("登壇");
+    await verifyFilter("2026-07", "登壇");
+    assert(await page.isHidden("#reset-day"));
+    await selectRole("運営");
+    await verifyFilter("2026-07", "登壇", "運営");
+    await page.reload();
+    await verifyFilter("2026-07", "登壇", "運営");
+    await page.click("[data-view=list]");
+    await page.waitForSelector("#y2026:visible");
+    assert.equal(await page.evaluate(() => window.scrollY), 0);
+    await verifyFilter("2026", "登壇", "運営");
+    await selectRole("運営");
+    await verifyFilter("2026", "登壇");
+    await openRecord(page.locator("#archive a.slides:visible").first(), talks.find(t => t.date.startsWith("2026")).slides);
+    await page.click('[data-year="2025"]');
+    await page.waitForSelector("#y2025:visible");
+    await verifyFilter("2025", "登壇");
+    await selectRole("");
+    await verifyFilter("2025");
+    await page.goBack();
+    await verifyFilter("2025", "登壇");
+    await page.goForward();
+    await verifyFilter("2025");
+    for (const role of new Set(events.flatMap(e => e.category.split("・")))) {
+      await selectRole(role);
+      const year = await page.getAttribute("nav [aria-current]", "data-year");
+      await verifyFilter(year, role);
+      await selectRole("");
+    }
     await page.click(".back");
     await page.waitForURL(new URL("#speakerdeck", base).href);
     await page.waitForFunction(() => {
@@ -166,7 +225,7 @@ async function check(browser, width, engine) {
       return rect.top >= 0 && rect.bottom < innerHeight;
     });
     assert.deepEqual(problems, []);
-    console.log(engine, width, events.length, "records,", months.length, "months, navigation OK");
+    console.log(engine, width, events.length, "records,", months.length, "months, filters and navigation OK");
   } finally { await page.close(); }
 }
 
@@ -181,6 +240,7 @@ async function check(browser, width, engine) {
       assert.equal(await plain.locator("#archive li:visible").count(), events.length);
       assert.equal(await plain.locator("#archive a.record:visible").count(), events.filter(e => e.url).length);
       assert.equal(await plain.locator("#archive a.slides:visible").count(), talks.length);
+      assert(await plain.isHidden(".categories"));
     } finally { await browser.close(); }
   }
 })().catch(error => { console.error(error); process.exitCode = 1; });

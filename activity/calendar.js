@@ -11,14 +11,15 @@
   const years=all('nav a'), modes=all('.switch button'), sections=all('#archive section');
   const spot=one('#spot'), art=JSON.parse(one('#illustrations').textContent);
   const cover = spot.getAttribute('src');
-  const byDate = new Map();
-  for(const row of all('#archive li')){
-    const date=row.querySelector('time').dateTime;
-    if(!byDate.has(date)) byDate.set(date,[]);
-    byDate.get(date).push(row);
-  }
-  const dates=[...byDate.keys()].sort();
-  const months=[...new Set(dates.map(d=>d.slice(0,7)))];
+  const records=all('#archive li').map(row=>({
+    row, date:row.querySelector('time').dateTime,
+    roles:row.querySelector('.role').textContent.split('・'),
+  }));
+  const available=new Set(records.flatMap(record=>record.roles));
+  const preferred=['登壇','運営','参加','会場','企画','司会','出展','執筆'];
+  const categories=[...new Set([...preferred,...available])].filter(role=>available.has(role));
+  const count=one('#result-count'), byDate=new Map();
+  let dates=[], months=[], selectedRoles=[], lastURL='';
   const options=one('#month'), grid=one('#days'), items=one('#month-items');
   const compact=window.matchMedia('(max-width: 779px)');
   const yearOf=m=>m.slice(0,4);
@@ -26,11 +27,56 @@
   const full=m=>yearOf(m)+'年'+monthOf(m)+'月';
   const monthHash=m=>'#calendar-'+m;
   const memory=new Map();
-  let current='', mode='', filter='';
-  for(const m of months.slice().reverse()) options.add(new Option(full(m),m));
+  let current='', mode='', selectedDay='';
+  for(const role of categories){
+    const button=elem('button','',role);
+    button.type='button';
+    button.dataset.category=role;
+    count.before(button);
+  }
+  const buttons=all('button[data-category]');
+  for(const button of buttons)button.addEventListener('click',()=>{
+    const role=button.dataset.category;
+    const next=new Set(selectedRoles);
+    if(!role)next.clear();
+    else if(next.has(role))next.delete(role);
+    else next.add(role);
+    if(next.size===categories.length)next.clear();
+    const url=new URL(location.href);
+    url.searchParams.delete('role');
+    for(const key of categories)if(next.has(key))url.searchParams.append('role',key);
+    if(url.href===location.href)return;
+    url.hash=mode==='calendar'?monthHash(current):'#y'+yearOf(current);
+    history.pushState(null,'',url);
+    route();
+  });
+  // Build both views from the same matching rows, once per activity even for combined roles.
+  function applyRoles(){
+    const params=new URLSearchParams(location.search).getAll('role');
+    selectedRoles=categories.filter(role=>params.includes(role));
+    for(const button of buttons){
+      const role=button.dataset.category;
+      button.setAttribute('aria-pressed',String(role?selectedRoles.includes(role):!selectedRoles.length));
+    }
+    byDate.clear();
+    let previous='';
+    for(const {date,row,roles} of records){
+      row.hidden=selectedRoles.length>0 && !roles.some(role=>selectedRoles.includes(role));
+      if(row.hidden)continue;
+      const month=date.slice(0,7);
+      row.classList.toggle('month',yearOf(previous)===yearOf(month) && previous!==month);
+      row.classList.toggle('first',yearOf(previous)!==yearOf(month));
+      previous=month;
+      if(!byDate.has(date))byDate.set(date,[]);
+      byDate.get(date).push(row);
+    }
+    dates=[...byDate.keys()].sort();
+    months=[...new Set(dates.map(d=>d.slice(0,7)))];
+    options.replaceChildren(...months.slice().reverse().map(m=>new Option(full(m),m)));
+  }
   function targetFor(year){
-    if (current && year===yearOf(current)) return current;
-    if (memory.has(year)) return memory.get(year);
+    if (year===yearOf(current) && months.includes(current)) return current;
+    if (months.includes(memory.get(year))) return memory.get(year);
     const sameMonth=year+current.slice(4);
     return months.includes(sameMonth) ? sameMonth : months.filter(m=>yearOf(m)===year).at(-1);
   }
@@ -69,7 +115,7 @@
     return slides ? [label, slides.cloneNode(true)] : [label];
   }
   function showRows(day=''){
-    filter=day;
+    selectedDay=day;
     for(const button of all('button.day-pick')){
       button.setAttribute('aria-pressed',String(button.dataset.date===day));
     }
@@ -122,7 +168,7 @@
           if(hasSlides)button.classList.add('has-slides');
           button.setAttribute('aria-label',m+'月'+d+'日（'+'日月火水木金土'[col]+'）の記録 '+rows.length+'件'+detail);
           button.onclick=()=>{
-            showRows(filter===date?'':date);
+            showRows(selectedDay===date?'':date);
             const first=items.firstElementChild;
             if(first&&first.getBoundingClientRect().bottom>window.innerHeight-12)
               first.scrollIntoView({block:'end',behavior:'instant'});
@@ -138,33 +184,51 @@
     showRows();
   }
   function route(){
+    if(lastURL===location.href)return;
+    if(!lastURL || new URL(lastURL).search!==location.search)applyRoles();
     const hash=location.hash;
     const requested=hash.slice('#calendar-'.length);
-    const calendar=hash==='#calendar'||(hash.startsWith('#calendar-')&&months.includes(requested));
-    const year=years.find(a=>a.hash===hash)?.dataset.year||years[0].dataset.year;
-    current=calendar&&months.includes(requested)?requested:targetFor(year);
+    const calendar=hash==='#calendar'||/^#calendar-\d{4}-\d{2}$/.test(hash);
+    const year=calendar&&requested?yearOf(requested):hash.match(/^#y(\d{4})$/)?.[1]||years[0].dataset.year;
+    current=calendar&&months.includes(requested)?requested:targetFor(year)||months.at(-1);
     const activeYear=yearOf(current);
     mode=calendar?'calendar':'list';
+    if((calendar && requested && requested!==current) || year!==activeYear){
+      history.replaceState(null,'',calendar?monthHash(current):'#y'+activeYear);
+    }
+    lastURL=location.href;
     memory.set(activeYear,current);
     document.body.dataset.mode=mode;
     for(const a of years){
+      const month=targetFor(a.dataset.year);
+      if(month){
+        a.href=calendar?monthHash(month):'#y'+a.dataset.year;
+        a.removeAttribute('aria-disabled');
+      }else{
+        a.removeAttribute('href');
+        a.setAttribute('aria-disabled','true');
+      }
       if(a.dataset.year===activeYear) a.setAttribute('aria-current','true');
       else a.removeAttribute('aria-current');
     }
     for(const b of modes) b.setAttribute('aria-pressed',String(b.dataset.view===mode));
     for(const s of sections) s.hidden=s.id!=='y'+activeYear;
+    const period=calendar?full(current):activeYear+'年';
+    const total=dates.filter(d=>d.startsWith(calendar?current:activeYear)).reduce((n,d)=>n+byDate.get(d).length,0);
+    const scope=selectedRoles.length?selectedRoles.join('・'):'すべて';
+    count.replaceChildren(elem('span','sr-only',period+' '+scope+' '),elem('b','',String(total)),'件');
     one('#archive').hidden=calendar;
     one('#calendar').hidden=!calendar;
     spot.setAttribute('src', calendar ? art[current] || cover : cover);
     if(calendar)draw();
-    document.title='活動の記録 ｜ '+(calendar?full(current):activeYear+'年')+' ｜ R-524';
+    document.title='活動の記録 ｜ '+period+(selectedRoles.length?' '+scope:'')+' ｜ R-524';
     window.scrollTo(0,0);
   }
   for(const a of years) a.addEventListener('click',e=>{
     if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
     e.preventDefault();
-    if(a.dataset.year===yearOf(current))return;
-    location.hash=mode==='calendar'?monthHash(targetFor(a.dataset.year)):a.hash;
+    if(!a.hasAttribute('href')||a.dataset.year===yearOf(current))return;
+    location.hash=a.hash;
   });
   for(const b of modes) b.addEventListener('click',()=>{
     if(mode===b.dataset.view)return;
@@ -172,13 +236,18 @@
   });
   options.addEventListener('change',()=>{location.hash=monthHash(options.value)});
   one('#reset-day').addEventListener('click',()=>{
-    const old=filter;showRows();
+    const old=selectedDay;showRows();
     grid.querySelector('button[data-date="'+old+'"]')?.focus({preventScroll:true});
     one('.months').scrollIntoView({block:'start'});
   });
-  compact.addEventListener('change',()=>{if(filter)showRows()});
+  compact.addEventListener('change',()=>{if(selectedDay)showRows()});
+  // A changed fragment is handled after the browser finishes its anchor scroll.
+  window.addEventListener('popstate',()=>{
+    if(new URL(lastURL).hash===location.hash)route();
+  });
   window.addEventListener('hashchange',route);
   document.body.classList.add('js');
   one('.switch').hidden=false;
+  one('.categories').hidden=false;
   route();
 })();

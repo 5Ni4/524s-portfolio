@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@524_party">
 <link rel="icon" href="../assets/sky/star-524.webp" type="image/webp">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script>
   try {
     if (localStorage.getItem("r524-portfolio-design") === "simple") {
@@ -46,6 +46,11 @@
     <button type="button" data-view="calendar" aria-pressed="false" aria-controls="calendar">
       <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="4" width="16" height="14" rx="2"/><path d="M2 8h16M6 2v4M14 2v4M6 12h.1M10 12h.1M14 12h.1M6 15h.1M10 15h.1"/></svg>カレンダー
     </button>
+  </div>
+  <div class="categories" role="group" aria-label="カテゴリで絞り込み" aria-describedby="category-help" hidden>
+    <span class="sr-only" id="category-help">複数選ぶと、いずれかに当てはまる記録を表示します。</span>
+    <button type="button" data-category="" aria-pressed="true">すべて</button>
+    <output id="result-count" aria-live="polite" aria-atomic="true"></output>
   </div>
 </div>
 <main>
@@ -85,6 +90,6 @@
   </div>
 </main>
 <script id="illustrations" type="application/json">@@art@@</script>
-<script src="calendar.js?v=3"></script>
+<script src="calendar.js?v=4"></script>
 </body>
 </html>
