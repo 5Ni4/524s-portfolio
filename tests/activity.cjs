@@ -2,10 +2,12 @@
 const assert = require("node:assert/strict");
 const playwright = require("playwright");
 const events = require("../activity/events.json")
-  .map(({date, event, category, url, slides}) => ({
-    date, event, category, url: url || null, slides: slides?.url || null,
+  .map(({date, event, calendarName = event, category, url, slides}) => ({
+    date, event, calendarName, category, url: url || null, slides: slides?.url || null,
   }))
   .sort((a, b) => b.date.localeCompare(a.date));
+const listRows = items => items.map(({calendarName, ...item}) => item);
+const calendarRows = items => items.map(({calendarName, ...item}) => ({...item, event: calendarName}));
 const talks = events.filter(e => e.slides);
 const filters = ["登壇", "運営", "参加", "会場", "出展", "執筆"];
 const months = [...new Set(events.map(row => row.date.slice(0, 7)))];
@@ -69,10 +71,10 @@ async function check(browser, width, engine) {
         [...new Set(matching.map(e => e.date.slice(0, 7)))]);
       assert.deepEqual(await page.locator("#days td.marked").evaluateAll(cs => cs.map(c => c.dataset.date)),
         [...new Set(expected.map(e => e.date))]);
-      assert.deepEqual(await page.locator("#days .name").allTextContents(), expected.map(e => e.event));
-      assert.deepEqual(await rows("#month-items li"), expected);
+      assert.deepEqual(await page.locator("#days .name").allTextContents(), expected.map(e => e.calendarName));
+      assert.deepEqual(await rows("#month-items li"), calendarRows(expected));
     } else {
-      assert.deepEqual(await rows("#archive li:visible"), expected);
+      assert.deepEqual(await rows("#archive li:visible"), listRows(expected));
     }
   };
   try {
@@ -86,7 +88,7 @@ async function check(browser, width, engine) {
     await page.waitForURL(url);
     assert.equal(await page.locator("#archive").isVisible(), true);
     if (mobile) assert.equal(await page.getAttribute("html", "data-design"), "simple");
-    assert.deepEqual(await rows("#archive li"), events);
+    assert.deepEqual(await rows("#archive li"), listRows(events));
     assert.deepEqual(await page.locator("[data-category]").allTextContents(), ["すべて", ...filters]);
     const targets = new Set(events.flatMap(e => [e.url, e.slides]).filter(Boolean).map(u => u.split("#")[0]));
     await page.context().route(u => targets.has(u.href.split("#")[0]), route =>
@@ -140,18 +142,26 @@ async function check(browser, width, engine) {
           visible: document.querySelector(".entry").offsetWidth > 0,
         };
       });
-      assert.deepEqual(view.entries, expected, m);
+      assert.deepEqual(view.entries, calendarRows(expected), m);
+      const targets = page.locator(mobile ? "#month-items .record" : "#days .entry");
+      const labels = await targets.evaluateAll(elements => elements.map(el => ({
+        title: el.title, accessible: el.getAttribute("aria-label"),
+      })));
+      for (const [i, row] of expected.entries()) {
+        if (row.calendarName !== row.event) assert.equal(labels[i].title, row.event);
+        if (row.url) assert(labels[i].accessible.includes(row.calendarName));
+      }
       assert(view.dayTargets && view.safe, m);
       assert.equal(view.year, m.slice(0, 4));
       assert.equal(view.days, new Date(Date.UTC(Number(m.slice(0, 4)), Number(m.slice(5)), 0)).getUTCDate());
       assert(view.aligned && view.loaded && !view.overflow, JSON.stringify({m, view}));
       assert.equal(view.visible, !mobile);
-      if (mobile) assert.deepEqual(await rows("#month-items li:visible"), expected);
+      if (mobile) assert.deepEqual(await rows("#month-items li:visible"), calendarRows(expected));
       for (const talk of expected.filter(e => e.slides)) {
         const cell = page.locator(`#days td[data-date="${talk.date}"]`);
         if (mobile) {
           await cell.locator("button.day-pick").tap();
-          assert.deepEqual(await rows("#month-items li:visible"), expected.filter(e => e.date === talk.date));
+          assert.deepEqual(await rows("#month-items li:visible"), calendarRows(expected.filter(e => e.date === talk.date)));
         }
         const area = mobile ? page.locator("#month-items") : cell;
         const deck = area.locator(`a.slides[href="${talk.slides}"]`);
@@ -159,7 +169,7 @@ async function check(browser, width, engine) {
         assert((await deck.getAttribute("aria-label")).includes(talk.event));
         await openRecord(deck, talk.slides);
         if (talk === firstTalk) {
-          const event = area.locator(mobile ? "a.record" : "a.entry").filter({hasText: talk.event});
+          const event = area.locator(mobile ? "a.record" : "a.entry").filter({hasText: talk.calendarName});
           await openRecord(event.locator(mobile ? ".event" : ".name"), talk.url);
         }
         if (mobile) await page.tap("#reset-day");
@@ -175,7 +185,7 @@ async function check(browser, width, engine) {
     await choose("2026-04");
     if (mobile) {
       await page.tap('.day-pick[data-date="2026-04-19"]');
-      assert.deepEqual(await rows("#month-items li"), events.filter(e => e.date === "2026-04-19"));
+      assert.deepEqual(await rows("#month-items li"), calendarRows(events.filter(e => e.date === "2026-04-19")));
       await openRecord(page.locator("#month-items a.record").nth(1), events.filter(e => e.date === "2026-04-19")[1].url);
       await page.tap("#reset-day");
       assert.equal(await page.locator("#month-items li").count(), events.filter(e => e.date.startsWith("2026-04")).length);
@@ -186,6 +196,7 @@ async function check(browser, width, engine) {
     assert.equal(await page.locator('td[data-date="2026-07-22"] a').count(), 0);
     await page.click("[data-view=list]");
     await page.waitForSelector("#y2026:visible");
+    assert.deepEqual(await rows("#archive li"), listRows(events));
     await page.click("[data-view=calendar]");
     await page.waitForURL(url + "#calendar-2026-07");
     await page.reload();
@@ -239,7 +250,7 @@ async function check(browser, width, engine) {
       await check(browser, 1280, engine);
       const plain = await browser.newPage({javaScriptEnabled: false});
       await plain.goto(url);
-      assert.equal(await plain.locator("#archive li:visible").count(), events.length);
+      assert.deepEqual(await plain.locator("#archive .event:visible").allTextContents(), events.map(e => e.event));
       assert.equal(await plain.locator("#archive a.record:visible").count(), events.filter(e => e.url).length);
       assert.equal(await plain.locator("#archive a.slides:visible").count(), talks.length);
       assert(await plain.isHidden(".categories"));

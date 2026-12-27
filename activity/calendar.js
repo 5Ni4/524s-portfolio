@@ -88,7 +88,7 @@
     button.setAttribute('aria-label',m ? full(m)+'の記録へ' : step<0?'最初の月':'最後の月');
     button.onclick=()=>{if(m) location.hash=monthHash(m)};
   }
-  // Share the exact public URL, accessible name and new-tab behavior with the list.
+  // Share the public URL and new-tab behavior with the list.
   function calendarLink(row, cls, fallback){
     const link = row?.querySelector('a.record');
     if (!link) return elem(fallback, cls);
@@ -96,13 +96,26 @@
     copy.className = cls;
     return copy;
   }
+  // Only label calendar copies. The original list and date links keep the full name.
+  function calendarName(row, target){
+    const source=row.querySelector('.event');
+    const short=source.dataset.calendarName;
+    if(!short)return source.textContent;
+    if(target.matches('a')){
+      const date=row.querySelector('time').dateTime.replaceAll('-','/');
+      const role=row.querySelector('.role').textContent;
+      target.setAttribute('aria-label',[date,short,role,target.title].join(' '));
+    }
+    target.title=source.textContent;
+    return short;
+  }
   function eventLabel(row){
     const label=calendarLink(row,'entry','div'), text=elem('div','name');
     // Optional line breaks keep the original spelling intact.
-    const parts=row.querySelector('.event').textContent.split(/(?=MeetupOsaka|Catchup|Calendar 20)/);
+    const parts=calendarName(row,label).split(/(?=MeetupOsaka|Catchup|Calendar 20)/);
     parts.forEach((part,i)=>{
       if(i)text.append(elem('wbr'));
-      part.split(/(#\d+-[A-Za-z]+|AI駆動開発|大阪支部)/).forEach((chunk,n)=>{
+      part.split(/(#\d+-[A-Za-z]+|AI駆動開発|大阪支部|Claude Code|Gemini CLI|Build with AI|Build Week|合同勉強会)/).forEach((chunk,n)=>{
         text.append(n%2?elem('span','unit',chunk):chunk);
       });
     });
@@ -122,7 +135,11 @@
       button.setAttribute('aria-pressed',String(button.dataset.date===day));
     }
     const selected=day?[day]:dates.filter(date=>date.startsWith(current));
-    const rows=selected.flatMap(d=>byDate.get(d)).map(row=>row.cloneNode(true));
+    const rows=selected.flatMap(d=>byDate.get(d)).map(row=>{
+      const copy=row.cloneNode(true);
+      copy.querySelector('.event').textContent=calendarName(row,copy.querySelector('.record'));
+      return copy;
+    });
     items.replaceChildren(...rows);
     one('.filter').hidden=!day;
     const title=day ? monthOf(day)+'月'+Number(day.slice(-2))+'日' : full(current);

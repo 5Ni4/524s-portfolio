@@ -16,9 +16,13 @@ function checkLink(url, date) {
 }
 
 for (const row of rows) {
-  const { date, event, category, url, slides } = row;
+  const { date, event, calendarName, category, url, slides } = row;
   assert(/^\d{4}-\d{2}-\d{2}$/.test(date) && new Date(date).toISOString().slice(0, 10) === date, date);
   assert(event.trim() && category.trim(), "Missing event name or role on " + date);
+  if (calendarName !== undefined) {
+    assert(typeof calendarName === "string" && calendarName.trim() && calendarName === calendarName.trim(),
+      "Invalid calendar name on " + date);
+  }
   if (url !== undefined) checkLink(url, date);
   if (slides !== undefined) {
     assert(url && category.split("・").includes("登壇") && slides?.title?.trim() && slides.url !== url,
@@ -39,11 +43,12 @@ const links = [];
 const sections = [];
 for (const [year, events] of years) {
   links.push(`<a href="#y${year}" data-year="${year}" aria-label="${year}年">${year}<span>年</span></a>`);
-  const list = events.map(({ date, event, category, url, linkLabel, slides }, i) => {
+  const list = events.map(({ date, event, calendarName, category, url, linkLabel, slides }, i) => {
     const [, month, day] = date.split("-");
     const divider = i && events[i - 1].date.slice(5, 7) !== month ? ' class="month"' : "";
+    const short = calendarName ? ` data-calendar-name="${escape(calendarName)}"` : "";
     const details = `<time datetime="${date}">${month}<span>/</span>${day}</time> ` +
-      `<span class="event">${escape(event)}</span> <span class="role">${escape(category)}</span>`;
+      `<span class="event"${short}>${escape(event)}</span> <span class="role">${escape(category)}</span>`;
     if (!url) return `<li${divider}><div class="record">${details}</div></li>`;
     const kind = linkLabel || (category.includes("執筆") ? "執筆記事" : "イベントページ");
     const link = (cls, href, name, contents) => {
