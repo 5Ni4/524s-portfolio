@@ -397,6 +397,21 @@ html:has(dialog[open]) { overflow: hidden; }
   background: radial-gradient(ellipse 51% 100% at bottom, var(--edge, var(--shelf)) 98%, transparent 100%) repeat-x 50% 100% / 108px 100%;
 }
 .portfolio-books { background: var(--page); --edge: var(--page); margin-top: 0; }
+.shop-new-releases {
+  width: min(730px, var(--width)); margin: 0 auto clamp(26px, 4vw, 52px);
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+}
+.shop-new-release {
+  flex: 1 1 255px; max-width: 350px; display: flex; align-items: center; gap: 10px;
+  min-width: 0; padding: .55em .8em; text-align: left; color: var(--ink);
+  border: 2px solid var(--ink); border-radius: 18px; background: var(--page);
+  box-shadow: 0 3px 0 var(--ink); font: 800 15px/1.5 var(--body);
+}
+.shop-new-release img { width: 74px; height: 74px; flex: 0 0 74px; object-fit: contain; }
+.shop-new-release span { flex: 1; min-width: 0; }
+.shop-new-release small { display: block; color: var(--teal); font-size: 12px; }
+.shop-new-release .external { flex: 0 0 1em; width: 1em; height: 1em; }
+.shop-new-release:is(:hover,:focus-visible) { background: var(--sun); }
 .shop-collage {
   margin: 0 auto clamp(25px, 3vw, 48px);
   width: min(950px, var(--width));
