@@ -13,6 +13,7 @@ HTML、CSS、JavaScript の静的サイト。ビルドには Node.js を使い�
 - [ぴた壁](https://pitakabe-wallpaper-maker.r524.workers.dev/)
 - [5.24秒](https://stopwatch.r524.workers.dev/)
 - [524穴埋め算数](https://go-524-math.r524.workers.dev/games/524-math/)
+- [524の年越しそば](https://524-shrine.vercel.app/toshikoshi-soba/)
 - [解け！](https://github.com/5Ni4/x-focus-gate/releases/tag/v1.11.0)
 - [英字がええ字](https://524-moji-maker.pages.dev/)
 

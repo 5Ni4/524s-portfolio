@@ -71,7 +71,8 @@ async function check(browser, width, height, engine) {
         ...anchors.filter(a => !document.querySelector(a.hash)).map(a => a.hash)];
     }), []);
     const toyLinks = await find(".projects-grid a").evaluateAll(all => all.map(a => a.href));
-    assert.equal(new Set(toyLinks).size, 9);
+    assert.equal(new Set(toyLinks).size, 10);
+    assert(toyLinks.includes("https://524-shrine.vercel.app/toshikoshi-soba/"));
     await assertState("html", "data-design", "colorful");
     await assertState("html", "data-motion", "on");
     const skyAnimations = () => find(".constellation").evaluate(el =>
