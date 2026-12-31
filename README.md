@@ -1,6 +1,6 @@
 # R-524 / portfolio
 
-[ポートフォリオ](https://portfolio.r524.workers.dev/) · [@524_party](https://x.com/524_party) · [デザインシステム](DESIGN.md)
+[ポートフォリオ](https://portfolio.r524.workers.dev/) · [@524party](https://x.com/524party) · [デザインシステム](DESIGN.md)
 
 HTML、CSS、JavaScript の静的サイト。ビルドには Node.js を使い、追加パッケージは不要です。
 
